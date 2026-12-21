@@ -1,0 +1,13 @@
+.ar-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:18px;margin-top:24px}
+.ar-panel,.ar-item,.ar-route{border:1px solid #ccdfdf;background:white;border-radius:14px;padding:clamp(16px,2vw,26px);line-height:1.8;overflow-wrap:anywhere;min-width:0}
+.ar-panel,.ar-route{margin:20px 0}.ar-panel{background:#f2f9f8}.ar-item{display:flex;flex-direction:column;align-items:flex-start}.ar-item .ar-actions{margin-top:auto}
+.ar-item h2,.ar-panel h2,.ar-route h2{font-size:1.22rem;line-height:1.5;margin:0 0 8px}
+.ar-item p,.ar-panel p{margin:6px 0 14px}.ar-item>p:not(.eyebrow){color:#496272}.ar-item a,.ar-panel a,.ar-route a{color:#0c655d}.ar-item h2 a:hover,.ar-route a:hover,.ar-panel a:hover{text-decoration:underline}
+.ar-panel summary,.ar-route summary{cursor:pointer;padding:8px 0;font-weight:650;color:#155b56}.ar-route details+details{border-top:1px solid #e3ebeb}
+.ar-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}.ar-actions .study-button{font-size:.92rem;line-height:1.6;min-height:40px;padding:8px 13px;overflow-wrap:anywhere}
+.ar-actions .study-button:first-child{color:white;background:#106c65;border-color:#106c65}.ar-actions .study-button:first-child:hover{background:#09514e}
+.ar-progress{display:flex;gap:12px;align-items:center;width:100%;font-size:.86rem;color:#415f67}.ar-progress progress{flex:1;min-width:0;max-width:55%;height:9px;accent-color:#0f766e}
+.ar-panel label{display:block;font-weight:650;margin:12px 0 6px}.ar-panel .study-search{margin:0}#ar-results{max-height:335px;overflow:auto}#ar-results p{border-bottom:1px solid #d4e5e2;padding:7px}
+.ar-jump{padding-bottom:12px}.ar-jump+.reading-layout figure img{height:auto;max-width:100%;max-height:none}.ar-jump+.reading-layout figure{margin-inline:0}.ar-jump+.reading-layout aside.muscle-image-task{margin:0 0 18px}.ar-jump+.reading-layout+.memory-coach,.muscle-practice,.lesson img{scroll-margin-top:20px}
+@media(max-width:680px){.ar-panel,.ar-item,.ar-route{padding:15px}.ar-actions .study-button{font-size:.88rem;padding:9px 11px}.ar-jump+.reading-layout .lesson section{padding:16px;overflow-wrap:anywhere}.ar-jump+.reading-layout .lesson figure{margin-inline:0}.ar-jump+.reading-layout .lesson,.ar-jump+.reading-layout{min-width:0}.ar-route ol{padding-left:22px}}
+@media print{.ar-actions,#ar-find,#ar-results{display:none}.ar-item,.ar-panel{break-inside:avoid}.ar-jump+.reading-layout .lesson figure img{max-height:70vh;object-fit:contain}}

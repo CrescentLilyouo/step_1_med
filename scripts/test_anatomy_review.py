@@ -1,0 +1,84 @@
+from playwright.sync_api import sync_playwright
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from threading import Thread
+import shutil
+class Static(SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+httpd=ThreadingHTTPServer(('127.0.0.1',0),Static)
+Thread(target=httpd.serve_forever,daemon=True).start()
+with sync_playwright() as tool:
+ b=tool.chromium.launch(executable_path=shutil.which('google-chrome'))
+ p=b.new_page(viewport={'width':1280,'height':860})
+ errors=[]
+ p.on('pageerror',lambda err: errors.append(str(err)))
+ p.set_default_timeout(12000)
+ p.goto(f'http://127.0.0.1:{httpd.server_port}/index.html#/subject/anatomy')
+ print('home',p.locator('.ar-item').count(),errors)
+ assert p.locator('.ar-item').count()>=11
+ p.fill('#ar-find','翼點')
+ assert p.locator('#ar-results a').count()>0
+ p.locator('.ar-item').nth(8).locator('a').first.click()
+ p.wait_for_selector('.ar-route')
+ p.locator('.ar-actions a').first.click()
+ p.wait_for_selector('.ar-jump')
+ p.locator('.ar-jump button').nth(1).click()
+ p.locator('.memory-card summary').first.click()
+ p.locator('[data-rating=ready]').first.click()
+ p.locator('#mark-read').click()
+ p.locator('.muscle-option input').first.check()
+ p.locator('.muscle-practice button[type=submit]').click()
+ assert p.locator('.muscle-practice-answer').is_visible()
+ p.locator('[data-practice-reset]').click()
+ assert not p.locator('.muscle-practice-answer').is_visible()
+ p.locator('.ar-jump a').first.click()
+ p.wait_for_selector('#quiz-submit')
+ assert p.locator('.quiz-question').count()==5
+ p.locator('input[name=q0][value=A]').check()
+ p.locator('#quiz-submit').click()
+ p.wait_for_selector('#ar-retry')
+ print(p.locator('#quiz-score').inner_text())
+ assert p.locator('.quiz-result a[href*="/topic/"]').count()>=5
+ p.locator('#ar-retry').click()
+ p.wait_for_function('document.querySelectorAll(".quiz-question").length===4')
+ for i,k in enumerate('CDCD'):p.locator(f'input[name=q{i}][value={k}]').check()
+ p.locator('#quiz-submit').click()
+ p.wait_for_selector('#ar-check')
+ print(p.locator('#quiz-score').inner_text())
+ assert not p.locator('#ar-retry').count()
+ p.evaluate("location.hash='#/subject/anatomy/quiz'")
+ p.wait_for_selector('#quiz-start:visible')
+ assert p.locator('.quiz-question').count()==5
+ p.evaluate("location.hash='#/subject/anatomy'")
+ p.wait_for_selector('#ar-find')
+ print(p.locator('.ar-item').nth(8).inner_text())
+ assert '1 / 11' in p.locator('.ar-item').nth(8).inner_text()
+ p.set_viewport_size({'width':390,'height':844})
+ assert p.evaluate('document.documentElement.scrollWidth')<=392
+ stats=p.evaluate("""()=>{
+ const fail=[],n=[];let count=0;
+ for(const c of studyChapters){
+ const id=c.id,base=['subject','anatomy','chapter',id];renderAnatomy(base);
+ const w=()=>document.documentElement.scrollWidth;
+ if(!document.querySelector('.ar-route'))fail.push([id,w()]);
+ for(const t of c.topics){
+ renderAnatomy([...base,'topic',t.id]);count++;
+ const test=(ok,reason)=>{if(!ok)fail.push([id,t.id,reason])};
+ test(!!document.querySelector('.lesson'),'body');
+ if(memoryLessonChapters[id][t.id]){
+ test(document.querySelectorAll('.memory-card').length===2,'cards');
+ test(document.querySelectorAll('.muscle-option').length===3,'options');
+ test(!!document.querySelector('img[src*="anatomy-notes"]'),'image');
+ test(!!document.querySelector('.ar-jump'),'jump');
+ if(w()>392)n.push([id,t.id,w()]);
+ }
+ for(const a of document.querySelectorAll('#content a[href*="/topic/"]')){
+ let parts=a.hash.split('/');test(studyChapters.find(z=>z.id===parts[4])?.topics.some(z=>z.id===parts[6]),a.hash)
+ }
+ }}
+ return {count,fail:fail.slice(0,12),errors:fail.length,overflow:n.slice(0,12),total:n.length}
+}""")
+ print(stats)
+ assert not stats["errors"] and stats["count"]>=170
+ print('errors',errors[:6]);assert not errors
+ b.close()
+httpd.shutdown()
