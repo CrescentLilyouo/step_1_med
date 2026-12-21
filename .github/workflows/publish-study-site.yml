@@ -45,6 +45,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          name: study-site-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Allow Pages to index the uploaded site
+        run: sleep 8
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: study-site-${{ github.run_id }}-${{ github.run_attempt }}
