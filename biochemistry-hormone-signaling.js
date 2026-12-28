@@ -4,69 +4,69 @@ biochemistryChapters.push({
   "title": "荷爾蒙與細胞訊息傳遞",
   "summary": "先辨認受體，再追第二信使、效應酵素與關閉機制。",
   "sources": "Harper’s Illustrated Biochemistry, 31st ed.；本站歷屆題庫與各題考選部答案。",
-  "references": "<p>Harper’s Illustrated Biochemistry, 31st ed.；本站歷屆題庫與各題考選部答案。</p>",
+  "references": "<p>Harper’s Illustrated Biochemistry, 31st ed.；本站歷屆題庫與各題考選部答案。</p><p>機轉與延伸閱讀</p><p><a href=\"https://www.ncbi.nlm.nih.gov/sites/books/NBK535431/\" target=\"_blank\" rel=\"noopener\">NCBI · cAMP</a>　<a href=\"https://www.ncbi.nlm.nih.gov/books/NBK26822/\" target=\"_blank\" rel=\"noopener\">NCBI · 酵素連結受體</a></p>",
   "readingIntro": "先辨認受體，再追第二信使、效應酵素與關閉機制。",
   "figure": "<div class=\"table-scroll\" tabindex=\"0\"><table><tr><th>受體</th><th>中繼步驟</th><th>典型終點</th></tr><tr><td>Gs 型 GPCR</td><td>cAMP → PKA</td><td>肝醣動員</td></tr><tr><td>Gq 型 GPCR</td><td>IP₃、DAG</td><td>Ca²⁺ 釋出、PKC</td></tr><tr><td>胰島素受體</td><td>IRS → PI3K → Akt</td><td>GLUT4 移位</td></tr><tr><td>ANP 受體</td><td>cGMP → PKG</td><td>血管舒張</td></tr></table></div>",
   "sections": [
     {
       "id": "topic-1",
       "title": "荷爾蒙如何找到目標細胞",
-      "html": "<p>同一種荷爾蒙可到達許多器官，反應卻取決於細胞表現哪種受體與效應蛋白。水溶性胜肽通常從膜面傳訊；類固醇可經細胞內受體改變轉錄。甲狀腺素雖衍生自胺基酸，主要機轉也屬核受體。遇到題目先圈出配體，再問受體位在哪一側。</p>"
+      "html": "<p>同一種荷爾蒙可到達許多器官，反應卻取決於細胞表現哪種受體與效應蛋白。水溶性胜肽通常從膜面傳訊；類固醇可經細胞內受體改變轉錄。甲狀腺素雖衍生自胺基酸，主要機轉也屬核受體。遇到題目先圈出配體，再問受體位在哪一側。</p><h3>血中濃度只告訴你刺激的一部分</h3><p>以腎上腺素為例。心肌 β₁ 受體和部分血管平滑肌 α₁ 受體接觸到相同配體，前者常走 Gs，後者常走 Gq。即使受體都能正常結合，後續第二信使與效應蛋白仍不同。所以判讀一個反應時，必須同時寫出器官、受體亞型和測到的反應。</p><p>再把「結合」與「引發反應」分開。簡單單一結合位點模型中，自由配體濃度等於 Kd 時，大約一半位置被占據。若受體下游有放大，細胞可能在占據率尚低時就接近最大反應，半最大效應濃度 EC50 不一定等於 Kd。</p>"
     },
     {
       "id": "topic-2",
       "title": "外界刺激不限於荷爾蒙",
-      "html": "<p>內分泌訊號經血流作用於遠端，旁分泌作用於附近，自分泌作用於產生訊號的細胞本身。三者按傳遞距離分類，不能據此推斷受體家族。機械拉伸也能開啟機械敏感通道，引起離子流動；同一細胞可整合化學與物理刺激。</p>"
+      "html": "<p>內分泌訊號經血流作用於遠端，旁分泌作用於附近，自分泌作用於產生訊號的細胞本身。三者按傳遞距離分類，不能據此推斷受體家族。機械拉伸也能開啟機械敏感通道，引起離子流動；同一細胞可整合化學與物理刺激。</p><h3>同一物質從哪裡來，在哪裡消失？</h3><p>血管內皮受到剪力刺激後可產生一氧化氮（NO）。它在局部擴散，穿過平滑肌細胞膜後啟動胞內酵素。產生位置和有效距離都影響結果，訊號很快被清除，仍足以在相鄰細胞之間傳遞訊息。</p><p>這裡有兩個細胞。內皮細胞內的鈣訊號可以經 calmodulin 促進 eNOS 作用，鄰近平滑肌則透過 cGMP 改變收縮狀態。若只寫「鈣升高造成血管收縮」就漏掉了測量位置。把題幹切成發送端和接收端，分別寫下訊號與效應。</p>"
     },
     {
       "id": "topic-3",
       "title": "Gs 與 Gi 的方向",
-      "html": "<p>GPCR 活化後促進 Gα 釋放 GDP、結合 GTP。Gs 活化 adenylyl cyclase，將 ATP 轉成 cAMP，cAMP 結合 PKA 的調控次單元，使催化次單元能磷酸化受質。Gi 則常抑制 adenylyl cyclase。Gα 的 GTP 水解終止上游訊號，phosphodiesterase 分解已產生的 cAMP。</p>"
+      "html": "<p>GPCR 活化後促進 Gα 釋放 GDP、結合 GTP。Gs 活化 adenylyl cyclase，將 ATP 轉成 cAMP，cAMP 結合 PKA 的調控次單元，使催化次單元能磷酸化受質。Gi 則常抑制 adenylyl cyclase。Gα 的 GTP 水解終止上游訊號，phosphodiesterase 分解已產生的 cAMP。</p><h3>從一顆受體到一串酵素</h3><p>靜止時 Gα 多結合 GDP，與 βγ 形成異三聚體。配體改變受體構形，使 GDP 較易離開，由胞質 GTP 補上。受體在此促進核苷酸交換。Gα 結合的 GTP 之後被水解為 GDP，這一步決定訊號能維持多久，RGS 蛋白可加速關閉。</p><p>以肝臟升糖素反應為例，cAMP 上升使 PKA 活化，PKA 先促進 phosphorylase kinase，後者再活化 glycogen phosphorylase，促使肝醣分解。若題目把 PKA 畫成直接切開肝醣的酵素，錯在把訊號傳遞者和代謝反應執行者混在一起。</p>"
     },
     {
       "id": "topic-4",
       "title": "Gq 把訊號分送到膜與胞質",
-      "html": "<p>Gq 活化 PLCβ，把膜上的 PIP₂ 水解成 IP₃ 與 DAG。IP₃ 可擴散至內質網，開啟 IP₃ 受體鈣通道；DAG 留在膜中。典型 conventional PKC 在 DAG 與鈣共同支持下活化。Ca²⁺ 也可結合 calmodulin 調節其他酵素。</p>"
+      "html": "<p>Gq 活化 PLCβ，把膜上的 PIP₂ 水解成 IP₃ 與 DAG。IP₃ 可擴散至內質網，開啟 IP₃ 受體鈣通道；DAG 留在膜中。典型 conventional PKC 在 DAG 與鈣共同支持下活化。Ca²⁺ 也可結合 calmodulin 調節其他酵素。</p><h3>為何一個膜脂能產生兩種訊息？</h3><p>PIP₂ 有疏水的脂肪酸尾和帶電的頭部。PLCβ 切開它，帶有脂肪酸的 DAG 留在膜，帶有多個磷酸基的 IP₃ 進入胞質。只要看親水性，就能推回兩者所在位置。IP₃ 開啟的是內質網上的通道，因此短暫鈣峰可以先動用內部儲存。</p><p>在平滑肌，Ca²⁺ 與 calmodulin 結合可活化 MLCK，增加肌球蛋白輕鏈磷酸化。反應結束時，SERCA 將鈣送回內質網，胞膜運輸系統也協助降低胞質鈣。若初始峰保留但後續持續反應變小，可分開考慮釋放、外來鈣補充和回收。</p>"
     },
     {
       "id": "topic-5",
       "title": "cGMP 的兩種入口",
-      "html": "<p>ANP 可結合本身具有 guanylyl cyclase 活性的膜受體，由 GTP 形成 cGMP。NO 則可擴散進入鄰近細胞，活化含 heme 的可溶性 guanylyl cyclase。兩者可共同提高 cGMP 與 PKG 訊號，但被啟動的酵素不在相同區室。</p>"
+      "html": "<p>ANP 可結合本身具有 guanylyl cyclase 活性的膜受體，由 GTP 形成 cGMP。NO 則可擴散進入鄰近細胞，活化含 heme 的可溶性 guanylyl cyclase。兩者可共同提高 cGMP 與 PKG 訊號，但被啟動的酵素不在相同區室。</p><h3>同一終點，受體位置截然不同</h3><p>ANP 是胜肽，在細胞外側與膜受體結合，位在同一受體胞質側的催化區製造 cGMP。NO 可穿膜，與胞質可溶性 guanylyl cyclase 的 heme 相關結構作用。兩條路都使用 GTP 作為原料，產物則可活化 PKG。</p><p>若只抑制可溶性酵素，NO 所引起的 cGMP 增加預期減弱，ANP 的膜型受體仍可反應。若影響的是 cGMP 分解，兩條路都可能受影響。讀藥理或生理圖時，先辨認箭頭代表生成還是清除，再推濃度改變。</p><div class=\"bio-comparison\" tabindex=\"0\"><table><caption>看到第二信使後，往前回推受體</caption><thead><tr><th scope=\"col\">上游</th><th scope=\"col\">主要效應酵素</th><th scope=\"col\">產物與下游</th></tr></thead><tbody><tr><td>Gs／Gi</td><td>調節 adenylyl cyclase</td><td>cAMP 增加／減少，影響 PKA</td></tr><tr><td>Gq</td><td>PLCβ</td><td>IP₃ 釋鈣，DAG 留膜</td></tr><tr><td>ANP</td><td>膜型 guanylyl cyclase</td><td>cGMP → PKG</td></tr><tr><td>NO</td><td>可溶性 guanylyl cyclase</td><td>cGMP → PKG</td></tr></tbody></table></div>"
     },
     {
       "id": "topic-6",
       "title": "胰島素受體與 GLUT4",
-      "html": "<p>胰島素受體是具有內在 tyrosine kinase 活性的跨膜受體。配體結合促使胞質端磷酸化，IRS 招募 PI3K，使膜上 PIP₃ 增加，並促進 Akt 活化。骨骼肌和脂肪細胞可快速將既有 GLUT4 囊泡移至膜面；這種分鐘內的反應不必等待新轉錄。</p>"
+      "html": "<p>胰島素受體是具有內在 tyrosine kinase 活性的跨膜受體。配體結合促使胞質端磷酸化，IRS 招募 PI3K，使膜上 PIP₃ 增加，並促進 Akt 活化。骨骼肌和脂肪細胞可快速將既有 GLUT4 囊泡移至膜面；這種分鐘內的反應不必等待新轉錄。</p><h3>從受體磷酸化到囊泡移動</h3><p>胰島素受體原本就以二硫鍵連結成複合體。配體結合使受體構形改變，胞內 kinase 區彼此磷酸化，接著在 IRS 上形成辨識位點。PI3K 把 PIP₂ 轉成 PIP₃，這個脂質留在膜上，讓 Akt 與相關活化因子容易在同一位置相遇。</p><p>Akt 可透過 TBC1D4 等蛋白調節 Rab 與囊泡運送，讓更多 GLUT4 出現在膜面。若總 GLUT4 正常但細胞表面比例偏低，應先檢查分布。肝細胞主要經 GLUT2 交換葡萄糖，胰島素仍可改變肝內酵素和基因表現，不必靠 GLUT4 才有胰島素反應。</p>"
     },
     {
       "id": "topic-7",
       "title": "從 Akt 推到肝醣",
-      "html": "<p>GSK3 的名字是 glycogen synthase kinase：它磷酸化 glycogen synthase（GS）而抑制後者。Akt 磷酸化 GSK3 使它失活，等於移除對 GS 的抑制，配合磷酸酶使 GS 較活躍。解這種雙重負調控題，先分清 GS 是受質、GSK3 才是 kinase。</p>"
+      "html": "<p>GSK3 的名字是 glycogen synthase kinase：它磷酸化 glycogen synthase（GS）而抑制後者。Akt 磷酸化 GSK3 使它失活，等於移除對 GS 的抑制，配合磷酸酶使 GS 較活躍。解這種雙重負調控題，先分清 GS 是受質、GSK3 才是 kinase。</p><h3>畫出兩個抑制符號，再看淨效果</h3><p>假設 GSK3 原本持續在 GS 上加上抑制性磷酸。Akt 讓 GSK3 活性降低，等於減慢再度加磷酸的速度。已有的磷酸仍要被蛋白磷酸酶移除，GS 才逐漸轉向較活躍狀態。這解釋了為什麼關閉一個 kinase，並不代表受質已瞬間完成去磷酸化。</p><p>同樣是磷酸化，glycogen phosphorylase 在典型調控下反而較活躍。這樣餐後合成與空腹分解才不會同時高速進行。看到 kinase 字尾，只能判斷它能做磷酸轉移，要再問接受磷酸的蛋白因此變強或變弱。</p>"
     },
     {
       "id": "topic-8",
       "title": "Ras 與 MAPK",
-      "html": "<p>生長因子受體可透過 adaptor 與 GEF 促使 Ras 交換 GDP 為 GTP，再傳到 Raf、MEK、ERK，改變轉錄及增殖反應。Ras 是小型單體 G 蛋白，與異三聚體 G 蛋白都用 GDP/GTP 切換，但夥伴和效應酵素不同。</p>"
+      "html": "<p>生長因子受體可透過 adaptor 與 GEF 促使 Ras 交換 GDP 為 GTP，再傳到 Raf、MEK、ERK，改變轉錄及增殖反應。Ras 是小型單體 G 蛋白，與異三聚體 G 蛋白都用 GDP/GTP 切換，但夥伴和效應酵素不同。</p><h3>如何辨認分支而不背整條英文？</h3><p>Grb2 是連接蛋白，SOS 是促進核苷酸交換的 GEF，Ras 是結合 GTP 的開關，Raf、MEK、ERK 則依序傳遞磷酸化訊息。若題目問哪個分子直接交換 GDP 與 GTP，先分清楚持有核苷酸的 Ras 與協助交換的 SOS。</p><p>Ras-GAP 加速 GTP 水解，使訊號回到關閉狀態。若 Ras 無法有效水解 GTP，短暫的上游刺激也可能留下延長的下游反應。若同時看到 ERK 反應減弱與 Akt 正常，則應先找分支後的步驟，兩條路共用的受體完全失效較難解釋。</p>"
     },
     {
       "id": "topic-9",
       "title": "JAK–STAT 與核受體",
-      "html": "<p>生長激素、泌乳素等可藉受體相關 JAK 傳訊。受體缺乏內在 kinase，依靠 JAK 磷酸化受體與 STAT；STAT 二聚後進核。類固醇則由配體結合的受體直接參與轉錄調控。兩者都可能改變 mRNA，所以應靠上游步驟區分。</p>"
+      "html": "<p>生長激素、泌乳素等可藉受體相關 JAK 傳訊。受體缺乏內在 kinase，依靠 JAK 磷酸化受體與 STAT；STAT 二聚後進核。類固醇則由配體結合的受體直接參與轉錄調控。兩者都可能改變 mRNA，所以應靠上游步驟區分。</p><h3>先找 kinase 屬於誰</h3><p>胰島素受體本身帶有酵素活性。生長激素受體則需要結合在細胞內側的 JAK。STAT 受到磷酸化後可藉 SH2 區域辨識另一分子的磷酸酪胺酸並形成二聚體，再影響核內轉錄。兩種膜受體都能看見酪胺酸磷酸化。</p><p>核受體家族也不只有一種排列。典型糖皮質素受體和伴護蛋白相關，結合配體後可進入細胞核。甲狀腺素受體則可先與 DNA 結合，配體改變它招募的共抑制或共活化因子。定位到核內後，再問配體是否直接與轉錄調控蛋白結合。</p><div class=\"bio-comparison\" tabindex=\"0\"><table><caption>三種會改變轉錄的荷爾蒙</caption><thead><tr><th scope=\"col\">例子</th><th scope=\"col\">最先結合處</th><th scope=\"col\">辨認特徵</th></tr></thead><tbody><tr><td>胰島素</td><td>膜上受體</td><td>自身具有 tyrosine kinase</td></tr><tr><td>生長激素</td><td>膜上受體</td><td>借助 JAK，STAT 進核</td></tr><tr><td>甲狀腺素</td><td>核受體</td><td>配體改變調控因子的結合</td></tr></tbody></table></div>"
     },
     {
       "id": "topic-10",
       "title": "反應為何隨時間減弱",
-      "html": "<p>持續刺激 β-腎上腺素受體時，GRK 可磷酸化受體的胞質側，招募 β-arrestin，降低與 G 蛋白偶聯並促進內吞。部分受體在內體去磷酸化後回收，另一些可被送去降解。配體仍在時反應減弱，可由受體去敏感化解釋。</p>"
+      "html": "<p>持續刺激 β-腎上腺素受體時，GRK 可磷酸化受體的胞質側，招募 β-arrestin，降低與 G 蛋白偶聯並促進內吞。部分受體在內體去磷酸化後回收，另一些可被送去降解。配體仍在時反應減弱，可由受體去敏感化解釋。</p><h3>把第一次和第二次刺激放在一起</h3><p>假設第一次刺激時 cAMP 從 1 升到 10，短暫休息後再給相同刺激只升到 3。若另一個共用 Gs 的受體仍可讓 cAMP 升到 10，表示共用酵素至少仍可運作，較支持第一種受體的去敏感化或偶聯改變。</p><p>若不同受體的反應都減弱，則要往共用步驟找，例如訊號生成不足或清除加速。內吞後的受體可回收，降解後則需再合成。測膜面受體的數量與測全細胞總受體的數量，會得到不同的線索。</p>"
     },
     {
       "id": "topic-11",
       "title": "訊號放大與時間尺度",
-      "html": "<p>少量配體結合可驅動多個 G 蛋白，每個效應酵素又可產生多個第二信使，最後由多層酵素改變通量。放大提供靈敏性，也需要清除機制限制作用。若反應在數秒內發生，先考慮既有通道、酵素或蛋白的位置改變；若需合成新蛋白，通常有較長延遲。</p>"
+      "html": "<p>少量配體結合可驅動多個 G 蛋白，每個效應酵素又可產生多個第二信使，最後由多層酵素改變通量。放大提供靈敏性，也需要清除機制限制作用。若反應在數秒內發生，先考慮既有通道、酵素或蛋白的位置改變；若需合成新蛋白，通常有較長延遲。</p><h3>把濃度曲線讀成兩個速率</h3><p>第二信使的瞬時變化等於產生速率減去清除速率。刺激剛開始時合成快於清除，曲線上升。平台期可以是兩邊都很快、數值相等。受體關閉之後，若磷酸二酯酶仍工作，cAMP 便逐漸下降。</p><p>假設 A、B 兩組有相近的初始上升速率，但 B 的反應在停止刺激後維持更久。若已知兩者的產生步驟都完全停下，便優先考慮 B 的清除較慢。若只提供最高點，還不能在增加生成和減少清除之間做選擇。</p>"
     },
     {
       "id": "topic-12",
       "title": "用旁路刺激定位故障",
-      "html": "<p>比較配體與直接提高第二信使所引起的反應。若刺激受體無效，但直接提高 cAMP 還能促進終端酵素活性，故障較可能在受體、G 蛋白或 cAMP 產生步驟。若兩者都無效，還須考慮 PKA、受質或終端測量的問題。單一結果無法區分上游的每個蛋白。</p><figure><div class=\"table-scroll\"><svg viewBox=\"0 0 720 232\" style=\"width:100%;min-width:490px\" role=\"img\" aria-label=\"胞外，膜或胞內受體，判斷配體與受體位置；傳遞，信使或 kinase，尋找直接受質；效應，酵素、通道或轉錄，判斷方向與所需時間；終止，水解、去磷酸化，區分關閉與受體回收\"><rect x=\"8\" y=\"4\" width=\"700\" height=\"47\" rx=\"9\" fill=\"#eef2fa\"/><g font-family=\"sans-serif\" font-size=\"17\" fill=\"#193b43\"><text x=\"24\" y=\"34\">胞外</text><text x=\"167\" y=\"34\">膜或胞內受體</text><text x=\"420\" y=\"34\">判斷配體與受體位置</text></g><rect x=\"8\" y=\"59\" width=\"700\" height=\"47\" rx=\"9\" fill=\"#edf6f2\"/><g font-family=\"sans-serif\" font-size=\"17\" fill=\"#193b43\"><text x=\"24\" y=\"89\">傳遞</text><text x=\"167\" y=\"89\">信使或 kinase</text><text x=\"420\" y=\"89\">尋找直接受質</text></g><rect x=\"8\" y=\"114\" width=\"700\" height=\"47\" rx=\"9\" fill=\"#eef2fa\"/><g font-family=\"sans-serif\" font-size=\"17\" fill=\"#193b43\"><text x=\"24\" y=\"144\">效應</text><text x=\"167\" y=\"144\">酵素、通道或轉錄</text><text x=\"420\" y=\"144\">判斷方向與所需時間</text></g><rect x=\"8\" y=\"169\" width=\"700\" height=\"47\" rx=\"9\" fill=\"#edf6f2\"/><g font-family=\"sans-serif\" font-size=\"17\" fill=\"#193b43\"><text x=\"24\" y=\"199\">終止</text><text x=\"167\" y=\"199\">水解、去磷酸化</text><text x=\"420\" y=\"199\">區分關閉與受體回收</text></g></svg></div><figcaption>先辨認受體，再追第二信使、效應酵素與關閉機制。</figcaption></figure>"
+      "html": "<p>比較配體與直接提高第二信使所引起的反應。若刺激受體無效，但直接提高 cAMP 還能促進終端酵素活性，故障較可能在受體、G 蛋白或 cAMP 產生步驟。若兩者都無效，還須考慮 PKA、受質或終端測量的問題。單一結果無法區分上游的每個蛋白。</p><figure><div class=\"table-scroll\"><svg viewBox=\"0 0 720 232\" style=\"width:100%;min-width:490px\" role=\"img\" aria-label=\"胞外，膜或胞內受體，判斷配體與受體位置；傳遞，信使或 kinase，尋找直接受質；效應，酵素、通道或轉錄，判斷方向與所需時間；終止，水解、去磷酸化，區分關閉與受體回收\"><rect x=\"8\" y=\"4\" width=\"700\" height=\"47\" rx=\"9\" fill=\"#eef2fa\"/><g font-family=\"sans-serif\" font-size=\"17\" fill=\"#193b43\"><text x=\"24\" y=\"34\">胞外</text><text x=\"167\" y=\"34\">膜或胞內受體</text><text x=\"420\" y=\"34\">判斷配體與受體位置</text></g><rect x=\"8\" y=\"59\" width=\"700\" height=\"47\" rx=\"9\" fill=\"#edf6f2\"/><g font-family=\"sans-serif\" font-size=\"17\" fill=\"#193b43\"><text x=\"24\" y=\"89\">傳遞</text><text x=\"167\" y=\"89\">信使或 kinase</text><text x=\"420\" y=\"89\">尋找直接受質</text></g><rect x=\"8\" y=\"114\" width=\"700\" height=\"47\" rx=\"9\" fill=\"#eef2fa\"/><g font-family=\"sans-serif\" font-size=\"17\" fill=\"#193b43\"><text x=\"24\" y=\"144\">效應</text><text x=\"167\" y=\"144\">酵素、通道或轉錄</text><text x=\"420\" y=\"144\">判斷方向與所需時間</text></g><rect x=\"8\" y=\"169\" width=\"700\" height=\"47\" rx=\"9\" fill=\"#edf6f2\"/><g font-family=\"sans-serif\" font-size=\"17\" fill=\"#193b43\"><text x=\"24\" y=\"199\">終止</text><text x=\"167\" y=\"199\">水解、去磷酸化</text><text x=\"420\" y=\"199\">區分關閉與受體回收</text></g></svg></div><figcaption>先辨認受體，再追第二信使、效應酵素與關閉機制。</figcaption></figure><h3>用已知結果縮小故障範圍</h3><p>想像一張三欄報告，依序是配體刺激、直接活化 adenylyl cyclase、直接活化 PKA。第一欄無反應，後兩欄正常，表示越過受體與 G 蛋白後，路徑仍能產生終點。若連第二欄也失敗，第三欄才恢復，就把焦點放在 cyclase、cAMP 可用量與它接到 PKA 的環節。</p><p>旁路判斷的前提是各刺激確實作用於題目指定的位置，終點也由這條路主導。若只知道某一種刺激沒有效果，可能是配體、受體、下游或量測都有問題。寫下最後一個失敗點與第一個成功點，通常可以排掉兩個跨越太多步驟的選項。</p>"
     }
   ],
   "recalls": [

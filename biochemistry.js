@@ -19,9 +19,14 @@ function bioEscape(s) {return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function bioButton(url,label) {return '<a class="study-button" href="'+url+'">'+label+'</a>';}
 function bioProgressKey(c,id) {return 'biochemistry-read-v1:'+c.id+':'+id;}
 function bioIsRead(c,id) {try{return localStorage.getItem(bioProgressKey(c,id))==='1';}catch{return false;}}
+function bioComparison(c){
+  const n=Number(c.number);
+  return n>=24 && n<=29 && typeof chapterComparisons!=='undefined' ? chapterComparisons.render(n) : '';
+}
 function bioSection(c,s) {
  const i=c.sections.indexOf(s),r=(c.recalls||bioRecall)[i];
  return '<section aria-labelledby="bio-'+s.id+'"><h2 id="bio-'+s.id+'" tabindex="-1">'+(i+1)+'　'+s.title+'</h2>'+s.html
+ +(s.id==='topic-12'?bioComparison(c):'')
  +(r?'<div class="relearn-bridge"><h3>停下來，閉卷說一遍</h3><p>'+r[0]+'</p><label>先寫推理（此欄離開頁面後不保留）<textarea rows="3" placeholder="先說原因，再說結果。"></textarea></label><details><summary>回答後核對</summary><p>'+r[1]+'</p></details></div>':'')
  +'<label><input type="checkbox" data-bio-read="'+s.id+'" '+(bioIsRead(c,s.id)?'checked':'')+'> 已完成本節閱讀</label></section>';
 }
@@ -47,20 +52,20 @@ function renderBiochemistry(parts) {
  const actions=c?'<nav class="study-actions" aria-label="章節閱讀方式">'+bioButton(root,'章節目錄')+bioButton(root+'/reading','連續閱讀正文')+bioButton(root+'/practice',c.questions.length+' 題自編練習')+bioButton(root+'/exams','歷屆考點分析')+bioButton(biochemistryRoot+'/quiz','全科考古快寫')+'</nav>':'';
  let body='';
  if(invalid)body='<section class="quiz-panel"><p>請由生物化學目錄重新選擇章節。</p>'+bioButton(biochemistryRoot,'回生化目錄')+'</section>';
- else if(!c)body=biochemistryChapters.map(ch=>'<a class="study-banner" style="display:block" href="'+biochemistryRoot+'/chapter/'+ch.id+'"><p class="eyebrow">CHAPTER '+ch.number+'</p><h2>'+ch.title+'</h2><p>'+ch.summary+'</p><div class="study-meta"><span>'+ch.sections.filter(s=>!['practice','review'].includes(s.id)).length+' 個教學主題</span><span>複習清單</span><span>'+ch.questions.length+' 題自編練習</span></div><span class="study-button">進入章節 →</span></a>').join('');
+ else if(!c)body='<section class="quiz-panel"><h2>第 24–29 章 · 分子機轉與代謝整合</h2><p>每節附推導或例題。每章可在第 12 節或自編練習頁做同一組三題情境辨析，答錯可單獨重練。</p>'+bioButton(biochemistryRoot+'/chapter/rna-transcription-processing/reading','從轉錄開始')+bioButton(biochemistryRoot+'/chapter/integrated-metabolism/practice','試做代謝整合')+'</section>'+biochemistryChapters.map(ch=>'<a class="study-banner" style="display:block" href="'+biochemistryRoot+'/chapter/'+ch.id+'"><p class="eyebrow">CHAPTER '+ch.number+'</p><h2>'+ch.title+'</h2><p>'+ch.summary+'</p><div class="study-meta"><span>'+ch.sections.filter(s=>!['practice','review'].includes(s.id)).length+' 個教學主題</span><span>複習清單</span><span>'+ch.questions.length+' 題自編練習</span></div><span class="study-button">進入章節 →</span></a>').join('');
  else {
  const topics=c.sections.filter(s=>s.id!=='practice');
  const source='<footer class="lesson-footer">教材參考：'+c.sources+'<details><summary>完整來源與內容範圍</summary>'+c.references.replace('本章尚未完成臺灣歷屆考題逐題對照，因此不標示未經核實的「必考」「歷屆出現次數」或年份。後續題庫對照時再補入可追溯來源。','本章已新增 20 題歷屆考點精選分析，保留原題來源。這是主題精選，並非完整歷年頻率統計。')+'</details></footer>';
  const progress='<p class="study-progress" data-bio-progress role="status"></p>';
  if(mode==='exams')body=bioExamPage(c,root);
- else if(mode==='practice')body='<article class="lesson bio-lesson">'+bioPractice(c)+source+'</article>';
+ else if(mode==='practice')body='<article class="lesson bio-lesson">'+bioComparison(c)+bioPractice(c)+source+'</article>';
  else if(mode==='topic'){
  const i=topics.indexOf(topic);
  body=bioExamEntry(c,root)+progress+'<article class="lesson bio-lesson">'+bioSection(c,topic)+source+'</article><nav class="reading-nav" aria-label="主題前後頁">'+(i?bioButton(root+'/topic/'+topics[i-1].id,'← '+topics[i-1].title):'<span></span>')+(i<topics.length-1?bioButton(root+'/topic/'+topics[i+1].id,topics[i+1].title+' →'):bioButton(root+'/practice','進入自編練習 →'))+'</nav>';
  }else if(mode==='reading'){
  body=bioExamEntry(c,root)+progress+'<div class="bio-lesson reading-layout"><article class="lesson"><section><h2>重新學習的路徑</h2><p>'+(c.readingIntro||'第一輪讀 1–5 節，建立水與 pH 的直覺；第二輪讀 6–10 節，練習解離、電荷與緩衝計算；第三輪讀生理連結與易錯觀念，再完成章末練習。')+'</p><p>每節先讀完整說明，再停下來閉卷回答；不確定時回到原理與單位。</p>'+(c.figure||bioDiagram())+'</section>'+topics.map(s=>bioSection(c,s)).join('')+'<section><h2>章末練習</h2><p>先完成自編題推理，再讀本章 '+bioExamCount(c)+' 題歷屆考點分析，最後用全科考古快寫練習。全科題庫不侷限本章。</p>'+bioButton(root+'/practice','開始 '+c.questions.length+' 題自編練習')+'</section>'+source+'</article><nav class="reading-toc" aria-label="正文目錄"><strong>本章閱讀目錄</strong>'+topics.map((s,i)=>'<button class="bio-jump" data-bio-jump="bio-'+s.id+'">'+(c.sections.indexOf(s)+1)+'　'+s.title+'</button>').join('')+'</nav></div>';
  }else{
- body='<section class="quiz-panel"><h2>學過但忘了，從完整正文重新接起來</h2><p>先補基礎名詞，再推導公式、看算例，最後閉卷重述。本章保留詳細正文，速讀清單放在最後。</p>'+bioButton(root+'/reading','開始重新學習 →')+'</section>'+bioExamEntry(c,root)+progress+'<div class="topic-grid">'+topics.map((s,i)=>'<a class="topic-card" href="'+root+'/topic/'+s.id+'"><span class="topic-num">'+String(c.sections.indexOf(s)+1).padStart(2,'0')+'</span><h2>'+s.title+'</h2><p>'+bioEscape(((c.recalls||bioRecall)[i]||['整合核心觀念與主動回想'])[0])+'</p><div class="study-meta"><span>'+ (bioIsRead(c,s.id)?'已讀':'完整詳解')+'</span></div></a>').join('')+'</div><section class="quiz-panel"><h2>自編練習與歷屆原題分開使用</h2><p>'+c.questions.length+' 題自編練習均附推理解析，另有 '+bioExamCount(c)+' 題歷屆考點分析，保留場次、題號與原卷來源。</p>'+bioButton(root+'/practice','進入 '+c.questions.length+' 題自編練習')+'</section>';
+ body='<section class="quiz-panel"><h2>學過但忘了，從完整正文重新接起來</h2><p>先補基礎名詞，再推導公式、看算例，最後閉卷重述。本章保留詳細正文，速讀清單放在最後。</p>'+bioButton(root+'/reading','開始重新學習 →')+'</section>'+bioExamEntry(c,root)+progress+'<div class="topic-grid">'+topics.map((s,i)=>'<a class="topic-card" href="'+root+'/topic/'+s.id+'"><span class="topic-num">'+String(c.sections.indexOf(s)+1).padStart(2,'0')+'</span><h2>'+s.title+'</h2><p>'+bioEscape(((c.recalls||bioRecall)[i]||['整合核心觀念與主動回想'])[0])+'</p><div class="study-meta"><span>'+ (bioIsRead(c,s.id)?'已讀':'完整詳解')+'</span></div></a>').join('')+'</div><section class="quiz-panel"><h2>自編練習與歷屆原題分開使用</h2><p>'+(Number(c.number)>=24&&Number(c.number)<=29?'先做三題情境辨析，再寫下推理。':'')+c.questions.length+' 題自編練習均附推理解析，另有 '+bioExamCount(c)+' 題歷屆考點分析，保留場次、題號與原卷來源。</p>'+bioButton(root+'/practice','進入 '+c.questions.length+' 題自編練習')+'</section>';
  }
  }
  content.innerHTML=crumb+heading+actions+body;
