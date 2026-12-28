@@ -1420,6 +1420,507 @@ function microClinicalReading(index) {
   return '<section aria-label="病例精讀">' + body.join('') + '</section>';
 }
 
+const microExtraReviews = [
+  {
+    "chapter": 4,
+    "question": "114-1-2-6",
+    "options": [
+      "打孔毒素會直接破壞膜，題幹要求的是廣泛 T 細胞活化。",
+      "超抗原可在一般胜肽溝槽之外連接 MHC II 和 TCR Vβ，跳過一般抗原切割呈現的步驟。",
+      "妨礙吞噬較適合聯想到莢膜或 M 蛋白。",
+      "抑制顆粒釋放無法解釋大量不同專一性的 T 細胞同時反應。"
+    ]
+  },
+  {
+    "chapter": 5,
+    "question": "114-1-2-7",
+    "options": [
+      "典型 Actinomyces israelii 偏厭氧。好氧、弱抗酸的分枝菌較符合 Nocardia。",
+      "臼齒狀是此菌的傳統形態線索。病例另常見牙科病史、頸顏面慢性竇道與硫磺顆粒。",
+      "一般對 penicillin 敏感，不能將慢性難癒直接解讀為抗藥。",
+      "兩者均歸在革蘭氏陽性菌，分枝絲狀的外觀也不能直接判為真菌。"
+    ]
+  },
+  {
+    "chapter": 8,
+    "question": "114-1-2-9",
+    "options": [
+      "R. prowazekii 對應流行性斑疹傷寒。",
+      "本項考體蝨媒介。更精確的途徑是帶菌蝨糞經搔抓處等進入皮膚。",
+      "可在多年後再發，稱 Brill–Zinsser disease，因此「不會潛伏」有誤。",
+      "免疫螢光抗體可提供血清學證據。須考慮發病時間與交叉反應。"
+    ]
+  },
+  {
+    "chapter": 11,
+    "question": "114-1-2-14",
+    "options": [
+      "「只在腸胃道」限制過強。部分腸病毒會侵犯神經系統或心肌，名稱無法限定所有受累器官。",
+      "Enterovirus 是 Picornaviridae 的一個屬。",
+      "許多典型非小兒麻痺腸病毒可經糞口傳播，部分也能經呼吸道傳播。",
+      "麻痺是少見重症；病例題常刻意挑這類少見表現。"
+    ]
+  },
+  {
+    "chapter": 5,
+    "question": "114-2-2-5",
+    "options": [
+      "α 毒素的磷脂酶活性可傷害肌肉與紅血球的細胞膜，能同時解釋肌壞死和溶血。",
+      "β 毒素較與壞死性腸炎相關，受累器官不同。",
+      "ε 毒素經典關聯是動物腸毒血症，與題目的創傷後肌壞死較不相符。",
+      "ι 毒素影響肌動蛋白，與本題經典膜磷脂傷害機轉不同。"
+    ]
+  },
+  {
+    "chapter": 2,
+    "question": "114-2-2-6",
+    "options": [
+      "細胞壁受損後可以繼發裂解。直接受質要找糖鏈。",
+      "電子傳遞鏈在細胞質膜，溶菌酶沒有直接抑制這組蛋白。",
+      "溶菌酶水解 NAM 與 NAG 之間的 β-1,4 糖苷鍵，削弱肽聚醣。",
+      "線毛主要由蛋白質構成，和溶菌酶的糖鏈受質不同。"
+    ]
+  },
+  {
+    "chapter": 8,
+    "question": "114-2-2-8",
+    "options": [
+      "洛磯山斑點熱由蜱傳播。",
+      "地方性回歸熱經典上與軟蜱相關，流行性蝨媒回歸熱則不同。",
+      "以英文 scrub typhus 判讀為恙蟲病，媒介是恙蟎幼蟲。原題中文容易與其他斑疹傷寒混淆。",
+      "萊姆病常考 Ixodes 硬蜱。"
+    ]
+  },
+  {
+    "chapter": 10,
+    "question": "114-2-2-11",
+    "options": [
+      "SV40 大 T 抗原可與 p53、Rb 等抑癌蛋白結合。",
+      "實驗中的細胞轉化能力不足以證實人類腫瘤因果關係。",
+      "高風險 HPV 的 E7 對應 Rb；與 p53 降解相關的是 E6。",
+      "腺病毒 E1A 可與 Rb 結合，E1B 的經典配對是 p53。"
+    ]
+  },
+  {
+    "chapter": 11,
+    "question": "114-2-2-13",
+    "options": [
+      "NA 切除唾液酸，減少新病毒黏在細胞表面的情形。",
+      "H 和 N 分別代表 HA 與 NA，流感 A 有多種 NA 亞型。",
+      "Amantadine 的經典靶點是流感 A 的 M2 質子通道，考脫殼；NA 抑制劑例子是 oseltamivir。",
+      "NA 形成四聚體，和常考的 HA 三聚體區分。"
+    ]
+  },
+  {
+    "chapter": 3,
+    "question": "115-1-2-2",
+    "options": [
+      "若是酵素親和力不同，前提是雙方有相同合成步驟。人體缺少此處的 DHPS 路徑。",
+      "人體從飲食取得葉酸，缺乏從 PABA 經 DHPS 合成的步驟，因此有選擇性。",
+      "人體依賴原有葉酸代謝，無須假設另合成替代物。",
+      "四氫葉酸攜帶一碳單位，人體合成嘌呤和胸苷酸也需要它。"
+    ]
+  },
+  {
+    "chapter": 2,
+    "question": "115-1-2-3",
+    "options": [
+      "許多沒有莢膜的細菌也能生長。題目把有利於宿主內存活的構造寫成絕對必要。",
+      "炭疽桿菌的聚 D-麩胺酸莢膜是多數莢膜為多醣的例外。",
+      "莢膜可降低吞噬清除效率，連到無脾患者對莢膜菌的易感性。",
+      "部分菌的表面多醣有助黏附與聚集，具體作用因菌種而異。"
+    ]
+  },
+  {
+    "chapter": 8,
+    "question": "115-1-2-4",
+    "options": [
+      "受體缺陷使巨噬細胞難以接收活化訊號，清除細胞內菌的能力下降。",
+      "即使有 IFN-γ，受體異常仍會妨礙下游反應。",
+      "T 細胞和 NK 細胞發出訊號後，巨噬細胞還要能接收；這一步失效使控制分枝桿菌較困難，播散風險增加。",
+      "此缺陷降低保護力，和完全免疫方向相反。"
+    ]
+  },
+  {
+    "chapter": 8,
+    "question": "115-1-2-6",
+    "options": [
+      "淋病常以尿道炎、子宮頸炎表現，播散時可有腱鞘炎及皮疹。",
+      "C. trachomatis L1–L3 引起性病性淋巴肉芽腫。早期小病灶可消退，數週後出現疼痛腹股溝淋巴結及瘻管。",
+      "肉芽腫克雷伯氏菌常見無痛、易出血的肉紅色潰瘍，典型真性局部淋巴結病較少。",
+      "軟下疳也有痛性淋巴結，但原發疼痛潰瘍較突出；本題數週後以淋巴結及瘻管為主。"
+    ]
+  },
+  {
+    "chapter": 5,
+    "question": "115-1-2-7",
+    "options": [
+      "化膿性鏈球菌可造成產褥感染，題幹的母體輕症與胎兒重症組合另有更典型病原。",
+      "紅斑丹毒絲菌常連到魚肉、動物暴露後的局部皮膚病灶。",
+      "Listeria 可經胎盤影響胎兒，母親僅有輕微類流感症狀仍可能發生嚴重妊娠結局。",
+      "Hib 常考會厭炎與腦膜炎，與此母胎傳播情境較不相符。"
+    ]
+  },
+  {
+    "chapter": 13,
+    "question": "115-1-2-8",
+    "options": [
+      "抗反轉錄病毒治療常由多種活性成分組成，一顆複方錠仍可含多種藥。",
+      "HCV 直接作用藥也可針對 NS3/4A 蛋白酶及 NS5A，並非全部抑制 RNA 聚合酶。",
+      "同一藥可對多種病毒有效，例如 acyclovir 對 HSV 及 VZV 有活性。",
+      "Zidovudine 是核苷類反轉錄酶抑制劑，活化後可使病毒 DNA 鏈延長終止。"
+    ]
+  },
+  {
+    "chapter": 15,
+    "question": "115-1-2-11",
+    "options": [
+      "Emergomyces 在組織中可呈小型出芽酵母，題目特別強調裂殖。",
+      "Coccidioides 在組織形成內含內孢子的球狀體。",
+      "Histoplasma 同樣常見於巨噬細胞內，但典型為窄基底出芽。",
+      "Talaromyces marneffei 可呈有橫隔的裂殖酵母。決勝線索是分裂方式，單靠細胞內位置無法選出。"
+    ]
+  },
+  {
+    "chapter": 9,
+    "question": "115-1-2-14",
+    "options": [
+      "Darunavir 抑制 HIV 蛋白酶，raltegravir 抑制整合酶，兩者皆作用於 HIV。",
+      "Oseltamivir 影響流感病毒釋放；darunavir 妨礙 HIV 多蛋白切割和成熟。",
+      "Sofosbuvir 的靶點為 HCV NS5B，後半段流感配對正確仍無法挽救前半句。",
+      "前者是 HCV 核苷酸類聚合酶抑制劑，後者是 HIV 整合酶抑制劑。"
+    ]
+  },
+  {
+    "chapter": 12,
+    "question": "115-2-2-4",
+    "options": [
+      "干擾素與其他細胞激素可造成發燒、肌痛等全身反應。",
+      "抗原抗體複合體沉積與補體活化可造成第三型過敏。",
+      "將兩種出血熱都歸為病毒直接破壞細胞過度簡化。以登革為例，通透性改變、免疫及止血系統異常也參與病程。",
+      "Incubation period 指感染至症狀出現的間隔，期間可已有病毒複製。"
+    ]
+  }
+];
+const microCaseBank = [
+  {
+    "ch": 1,
+    "next": 10,
+    "question": "19 歲學生咽痛、後頸淋巴結腫大，VCA IgM、VCA IgG 陽性，EBNA 抗體陰性。哪項最符合？",
+    "choices": [
+      "近期初次感染",
+      "只有過去感染證據",
+      "已能確診再活化"
+    ],
+    "key": 0,
+    "why": "VCA IgM 與 IgG 可以同時出現在急性期，EBNA 抗體通常較晚出現。",
+    "change": "把 IgM 改成陰性，EBNA 改成陽性，保留 VCA IgG。這時過去感染就能解釋血清學，還需要別的證據才能把這次咽痛歸因於 EBV。",
+    "feedback": [
+      "VCA IgM 與 IgG 可以同時出現在急性期，EBNA 抗體通常較晚出現。",
+      "IgG 陽性本身無法替感染定日期。",
+      "判斷再活化要有能支持先前感染與本次病毒活動的資料。"
+    ]
+  },
+  {
+    "ch": 2,
+    "next": 6,
+    "question": "年輕成人先後兩次侵襲性腦膜炎雙球菌感染。哪一項宿主防禦功能最值得優先聯想？",
+    "choices": [
+      "IgE 與肥大細胞結合",
+      "C5b–C9 在膜上形成孔洞",
+      "紅血球生成"
+    ],
+    "key": 1,
+    "why": "反覆 Neisseria 感染與末端補體缺陷有典型關聯。C5b–C9 組成膜攻擊複合體。",
+    "change": "若改成多種莢膜菌反覆感染且有脾切除史，重點移到血流中經抗體和 C3b 調理後的清除。",
+    "feedback": [
+      "IgE 主要連結即時過敏與抗蠕蟲反應。",
+      "反覆 Neisseria 感染與末端補體缺陷有典型關聯。C5b–C9 組成膜攻擊複合體。",
+      "紅血球生成受阻時應找貧血與網狀紅血球下降，例如 B19。"
+    ]
+  },
+  {
+    "ch": 3,
+    "next": 8,
+    "question": "青年乾咳、同宿舍多人發病，已知病原為肺炎黴漿菌。β-lactam 難以生效的直接原因是什麼？",
+    "choices": [
+      "病原沒有核糖體",
+      "病原只能在宿主細胞內複製",
+      "缺少可供抑制的肽聚醣合成步驟"
+    ],
+    "key": 2,
+    "why": "肺炎黴漿菌缺少細胞壁。β-lactam 的作用需要有細胞壁交聯這個步驟。",
+    "change": "若病原改成有肽聚醣的 MRSA，便要從低親和力 PBP2a 理解多數 β-lactam 的失效。",
+    "feedback": [
+      "黴漿菌仍有 70S 核糖體及自己的蛋白質合成設備。",
+      "專性細胞內生活史較符合披衣菌。題幹指定的黴漿菌能獨立進行細胞代謝。",
+      "肺炎黴漿菌缺少細胞壁。β-lactam 的作用需要有細胞壁交聯這個步驟。"
+    ]
+  },
+  {
+    "ch": 4,
+    "next": 7,
+    "question": "一名孩子皮膚膿痂消退三週後出現眼瞼水腫、茶色尿、紅血球圓柱與低 C3。哪個機轉最完整？",
+    "choices": [
+      "感染後免疫複合體相關的腎小球發炎",
+      "腸道毒素造成分泌型腹瀉",
+      "神經末梢無法釋放乙醯膽鹼"
+    ],
+    "key": 0,
+    "why": "紅血球圓柱支持腎小球病變，補體消耗與延遲發病支持感染後腎炎。水鈉滯留可造成水腫與高血壓。",
+    "change": "若改成血便後少尿，合併裂紅血球和血小板下降，要改想微血管性溶血與 HUS。",
+    "feedback": [
+      "紅血球圓柱支持腎小球病變，補體消耗與延遲發病支持感染後腎炎。水鈉滯留可造成水腫與高血壓。",
+      "分泌性水瀉雖會造成脫水少尿，卻解釋不了紅血球圓柱。",
+      "乙醯膽鹼釋放受阻會導致肌無力，缺乏這組腎臟證據。"
+    ]
+  },
+  {
+    "ch": 5,
+    "next": 7,
+    "question": "腹瀉痊癒兩週後，病人從雙腳開始無力，伴麻刺感與反射減弱。哪個病程最吻合？",
+    "choices": [
+      "預形成腸毒素持續刺激腸道",
+      "感染後免疫反應傷害周邊神經",
+      "脊髓抑制性訊號減少"
+    ],
+    "key": 1,
+    "why": "上行無力、感覺症狀和反射下降指向周邊神經。Campylobacter 腸炎後可有 Guillain–Barré 症候群。",
+    "change": "若先出現複視、口乾、吞嚥困難，接著對稱下行無力且感覺保留，應想到肉毒症。",
+    "feedback": [
+      "預形成腸毒素可解釋短時間內嘔吐，難以解釋延遲的上行無力。",
+      "上行無力、感覺症狀和反射下降指向周邊神經。Campylobacter 腸炎後可有 Guillain–Barré 症候群。",
+      "抑制性訊號減少較會造成肌肉僵硬和刺激誘發痙攣。"
+    ]
+  },
+  {
+    "ch": 6,
+    "next": 2,
+    "question": "Hib 結合型疫苗引發免疫記憶時，輔助 T 細胞經由 MHC II 辨認什麼？",
+    "choices": [
+      "游離的 PRP 多醣",
+      "完整的細菌外膜",
+      "載體蛋白分解後的胜肽"
+    ],
+    "key": 2,
+    "why": "B 細胞以受體辨認 PRP 並內吞結合物，呈現載體胜肽給輔助 T 細胞，取得類別轉換及記憶所需的幫助。",
+    "change": "若改問最後保護性抗體主要辨認什麼，答案改為 b 型莢膜 PRP。",
+    "feedback": [
+      "PRP 是本題 B 細胞受體辨識的結構，需分辨題目問哪個細胞。",
+      "MHC II 的典型呈現物是處理後的胜肽。",
+      "B 細胞以受體辨認 PRP 並內吞結合物，呈現載體胜肽給輔助 T 細胞，取得類別轉換及記憶所需的幫助。"
+    ]
+  },
+  {
+    "ch": 7,
+    "next": 3,
+    "question": "大量水瀉者腸上皮 cAMP 上升，但仍可透過哪一條路徑吸收水分？",
+    "choices": [
+      "鈉與葡萄糖共同運輸",
+      "阻斷細菌 50S",
+      "消耗血中補體"
+    ],
+    "key": 0,
+    "why": "分泌增加時，腸上皮的鈉葡萄糖共同運輸仍可運作。鈉與葡萄糖吸收可帶動水分回收。",
+    "change": "題幹若改成 ETEC 的 STa，第二訊使換成 cGMP；LT 則與霍亂同樣連到 cAMP。",
+    "feedback": [
+      "分泌增加時，腸上皮的鈉葡萄糖共同運輸仍可運作。鈉與葡萄糖吸收可帶動水分回收。",
+      "50S 是細菌翻譯靶點，題目問的是宿主上皮吸收。",
+      "補體消耗可見於免疫複合體疾病，無法解釋腸腔水分回收。"
+    ]
+  },
+  {
+    "ch": 8,
+    "next": 1,
+    "question": "曾接種 BCG 的學生 IGRA 陽性，沒有症狀。這份報告最直接支持什麼？",
+    "choices": [
+      "肺部一定有空洞",
+      "免疫細胞對相關抗原已有反應",
+      "當下必定能傳染他人"
+    ],
+    "key": 1,
+    "why": "IGRA 反映細胞免疫致敏，BCG 一般不使 IGRA 轉陽。判斷活動性疾病還需臨床與其他證據。",
+    "change": "若題幹加上慢性咳嗽、盜汗和上葉空洞，對活動性疾病的懷疑提高，仍需判讀病原學資料。",
+    "feedback": [
+      "病灶位置和空洞由影像提供。",
+      "IGRA 反映細胞免疫致敏，BCG 一般不使 IGRA 轉陽。判斷活動性疾病還需臨床與其他證據。",
+      "傳染性牽涉病灶及病原排出，IGRA 本身無法測量。"
+    ]
+  },
+  {
+    "ch": 9,
+    "next": 11,
+    "question": "流感病毒進入細胞後，製造第一份病毒 mRNA 最需要什麼？",
+    "choices": [
+      "宿主核糖體直接翻譯負股 RNA",
+      "反轉錄酶先製成 DNA",
+      "顆粒攜入的 RNA 依賴型 RNA 聚合酶"
+    ],
+    "key": 2,
+    "why": "負股基因體與訊息互補。第一份 mRNA 必須先經轉錄，之後宿主核糖體才可翻譯。",
+    "change": "若改成一般正股 RNA 的腸病毒，可先翻譯複製酵素。後續複製仍要用到 RNA 聚合酶。",
+    "feedback": [
+      "核糖體只能讀取方向合適的訊息，無法將負股轉為正股。",
+      "以 RNA 建立 DNA 前病毒是 HIV 的典型步驟。",
+      "負股基因體與訊息互補。第一份 mRNA 必須先經轉錄，之後宿主核糖體才可翻譯。"
+    ]
+  },
+  {
+    "ch": 10,
+    "next": 13,
+    "question": "高風險 HPV 使細胞較易從 G1 進入 S 期，哪個配對最直接？",
+    "choices": [
+      "E7 干擾 Rb，使 E2F 較易發揮作用",
+      "E6 活化 Rb，使細胞停止增殖",
+      "病毒蛋白酶切割 HIV 多蛋白"
+    ],
+    "key": 0,
+    "why": "Rb 平時抑制 E2F，E7 干擾這項限制，使 DNA 合成相關基因較容易表現。",
+    "change": "若題目改問 DNA 損傷後細胞為何較難啟動凋亡，要連到 E6 促進 p53 降解。",
+    "feedback": [
+      "Rb 平時抑制 E2F，E7 干擾這項限制，使 DNA 合成相關基因較容易表現。",
+      "E6 常考 p53。活化 Rb 造成的週期抑制也與題意方向相反。",
+      "這是在描述 HIV 顆粒成熟，並非題中的細胞週期事件。"
+    ]
+  },
+  {
+    "ch": 11,
+    "next": 9,
+    "question": "幼兒咳嗽、鼻炎、結膜炎後出現自臉向下擴展的斑丘疹。嚴重細胞免疫缺陷者感染同一病毒，為何可能疹少而肺炎嚴重？",
+    "choices": [
+      "疹少必然代表病毒量低",
+      "皮疹形成需要宿主細胞免疫參與",
+      "此病毒只感染皮膚"
+    ],
+    "key": 1,
+    "why": "麻疹皮疹有 T 細胞反應參與。細胞免疫受損可同時減弱皮疹與病毒控制。",
+    "change": "若病人高燒數日，退燒後才從軀幹出疹，改想幼兒急疹與 HHV-6。",
+    "feedback": [
+      "皮疹反映免疫反應的一部分，不能直接當成病毒定量。",
+      "麻疹皮疹有 T 細胞反應參與。細胞免疫受損可同時減弱皮疹與病毒控制。",
+      "麻疹可有呼吸道及全身性表現，肺炎正是重要併發症。"
+    ]
+  },
+  {
+    "ch": 12,
+    "next": 1,
+    "question": "疑似登革熱患者退燒後腹痛，血壓從 116/72 變成 104/86，血比容上升。哪個變化能串起資料？",
+    "choices": [
+      "紅血球數小時內大量新生",
+      "血管內血漿比例上升",
+      "血漿外滲使有效循環量下降"
+    ],
+    "key": 2,
+    "why": "脈壓從 44 降至 18 mmHg。血漿外滲可造成血液濃縮與每搏輸出量下降，收縮壓仍維持時也可能已有循環異常。",
+    "change": "若循環更差而血比容下降，需重新評估出血或輸液稀釋等因素。",
+    "feedback": [
+      "短時間血比容上升應先從液體分布思考。",
+      "血漿增加會傾向稀釋血球，方向相反。",
+      "脈壓從 44 降至 18 mmHg。血漿外滲可造成血液濃縮與每搏輸出量下降，收縮壓仍維持時也可能已有循環異常。"
+    ]
+  },
+  {
+    "ch": 13,
+    "next": 1,
+    "question": "HBsAg 陰性、total anti-HBc 陽性、anti-HBs 陽性。哪項最符合典型判讀？",
+    "choices": [
+      "自然感染後恢復",
+      "只有表面抗原疫苗造成的免疫",
+      "一定是急性感染空窗期"
+    ],
+    "key": 0,
+    "why": "核心抗體支持曾接觸天然病毒，表面抗原陰性與表面抗體陽性支持目前已康復的典型組合。",
+    "change": "若刪去核心抗體，只剩 anti-HBs 陽性且有接種史，則符合疫苗免疫。",
+    "feedback": [
+      "核心抗體支持曾接觸天然病毒，表面抗原陰性與表面抗體陽性支持目前已康復的典型組合。",
+      "表面抗原疫苗沒有提供核心抗原，無法單獨解釋核心抗體。",
+      "典型空窗期表面抗體尚未出現，常須看 IgM anti-HBc。"
+    ]
+  },
+  {
+    "ch": 14,
+    "next": 15,
+    "question": "肺部病灶合併皮膚病灶，切片有一個大球，許多小圓點都被包在球內。優先想哪一種？",
+    "choices": [
+      "Blastomyces",
+      "Coccidioides",
+      "Paracoccidioides"
+    ],
+    "key": 1,
+    "why": "球狀體內包含許多內孢子，是 Coccidioides 的典型組織形態。",
+    "change": "若小芽改為圍在母細胞外側形成船舵狀，答案轉向 Paracoccidioides。",
+    "feedback": [
+      "Blastomyces 主要辨認寬基底出芽。",
+      "球狀體內包含許多內孢子，是 Coccidioides 的典型組織形態。",
+      "多重外芽與球內孢子的位置不同。"
+    ]
+  },
+  {
+    "ch": 15,
+    "next": 14,
+    "question": "東南亞旅居史、細胞免疫低下、發燒及中央凹陷丘疹。巨噬細胞內的小酵母有中央橫隔。哪個線索最能與 Histoplasma 分開？",
+    "choices": [
+      "發燒",
+      "位在巨噬細胞內",
+      "橫隔顯示裂殖"
+    ],
+    "key": 2,
+    "why": "Talaromyces marneffei 可見中央橫隔及裂殖。兩者都能出現在巨噬細胞內，因此分裂方式更能鑑別。",
+    "change": "若改為美國河谷暴露、巨噬細胞內窄基底出芽的小酵母，則較支持 Histoplasma。",
+    "feedback": [
+      "兩種播散性感染都可發燒。",
+      "這是兩者的共同特徵。",
+      "Talaromyces marneffei 可見中央橫隔及裂殖。兩者都能出現在巨噬細胞內，因此分裂方式更能鑑別。"
+    ]
+  }
+];
+function mountMicroCases(host,single){
+  const e=quizEscape;
+  const link=n=>`<a href="#/subject/microbiology/${n}">${e(microUnits[n-1][0])}</a>`;
+  const button=(id,label)=>`<button type="button" data-action="${id}">${label}</button>`;
+  const title=single?'病例推理 · 自編':'跨章病例快寫 · 自編';
+  let pool,pos,missed;
+  function paint(html){
+    host.innerHTML=`<h2>${title}</h2><div class="unit">${html}</div>`;
+  }
+  function start(items){
+    pool=items;pos=0;missed=[];show();
+  }
+  function show(){
+    const c=pool[pos];
+    paint((single?'':`<small>第 ${pos+1} / ${pool.length} 題　已答對 ${pos-missed.length} 題</small>`)+
+      `<p><strong>${e(c.question)}</strong></p>`+
+      QuizCore.draw([0,1,2],3).map((n,j)=>button(n,'ABC'[j]+'　'+e(c.choices[n]))).join('')+
+      '<div role="status"></div>');
+  }
+  host.onclick=ev=>{
+    const action=ev.target.dataset.action;
+    if(action===undefined)return;
+    if(action==='draw')return start(QuizCore.draw(microCaseBank,5));
+    if(action==='retry')return start(missed.slice());
+    if(action==='again')return start([single]);
+    if(action==='next'){
+      if(++pos<pool.length)return show();
+      return paint(`<strong>本輪答對 ${pool.length-missed.length} / ${pool.length} 題</strong>`+
+        (missed.length?'<p>建議回讀</p>'+missed.map(c=>link(c.ch)).join('、')+'<br>'+button('retry','只重練錯題'):'<p>全對！試著口述每題改變哪個線索會讓答案不同。</p>')+button('draw','再抽五題'));
+    }
+    const c=pool[pos],n=Number(action),correct=n===c.key;
+    if(!correct)missed.push(c);
+    host.querySelectorAll('button').forEach(b=>{
+      b.disabled=true;
+      if(+b.dataset.action===c.key)b.style.border='2px solid #08655c';
+    });
+    host.querySelector('[role=status]').innerHTML=
+      (correct?'<p>答對了。</p>':`<p>你選了「${e(c.choices[n])}」。${e(c.feedback[n])}</p>`)+
+      `<p class="flow"><strong>正解　${e(c.choices[c.key])}</strong><br>${e(c.why)}</p>`+
+      `<p><strong>換一個條件</strong><br>${e(c.change)}</p>`+
+      `<p>${single?'延伸閱讀　':'回讀　'+link(c.ch)+'　延伸　'}${link(c.next)}</p>`+
+      (single?button('again','再答一次'):button('next',pos+1===pool.length?'本輪成績':'下一題'));
+  };
+  if(single)start([single]);
+  else paint('每輪從 15 章隨機抽 5 題。作答後看線索如何改變判斷，最後可只重練錯題。<br>'+button('draw','開始五題'));
+}
+
 function renderMicro(parts){
 const base='#/subject/microbiology', i=Number(parts[2])-1,u=microUnits[i],e=quizEscape;
 document.querySelectorAll('.side-nav a').forEach(a=>{a.classList.toggle('active',a.hash===base);if(a.hash===base)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1430,15 +1931,15 @@ const link=j=>'<a href="'+base+'/'+(j+1)+'">'+String(j+1).padStart(2,'0')+'　'+
 const refs=nums=>nums.split(' ').map(n=>'<li>Ch. '+n+' · '+e(microRefs[n][0])+' · PDF 第 '+microRefs[n][1]+' 頁</li>').join('');
 const detail=(q,a)=>'<details><summary>'+q+'</summary>'+a+'</details>';
 const done=j=>{try{return localStorage.getItem('micro-read'+j)==='1'}catch{return false}};
-content.innerHTML='<style>.mic{max-width:850px;line-height:1.95;font-size:17px;overflow-wrap:anywhere}.mic h2{margin:2em 0 .65em;color:#135953;font-size:1.35em}.mic p{margin:1em 0;max-width:43em}.mic a{color:#08655c;text-decoration:underline;text-underline-offset:4px}.mic details,.mic .unit{background:white;border:1px solid #c8dedb;padding:13px 17px;margin:9px 0;border-radius:12px}.mic summary,.mic button{cursor:pointer;font-weight:650}.mic table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.94em}.mic th,.mic td{padding:10px;border:1px solid #ccdfdc;text-align:left;vertical-align:top}.mic th,.mic .flow{background:#dff2ed;color:#124f49}.mic .flow{padding:16px;border-radius:10px}.mic input[type=search]{padding:12px;width:100%;font:inherit}.mic small{display:block;color:#516868}.mic button,.mic label{display:inline-block;padding:8px 12px;margin:4px;background:#e6f4ef;color:#124f49;border:1px solid #b4cfc9;border-radius:8px;font:inherit}.mic canvas{max-width:100%;height:auto!important}.mic .raw{white-space:pre-line}.mic h1{font-size:clamp(1.7rem,4vw,2.6rem)}</style><article class="mic"><a href="'+base+'">微生物學目錄</a>　<a href="'+base+'/quiz">全科五題快寫</a><div class="detail-heading"><p class="eyebrow">'+(u?group(i)+' · '+(i+1)+' / 15':'MEDICAL MICROBIOLOGY')+'</p><h1 tabindex="-1">'+(u?u[0]:'微生物學')+'</h1></div><div id="microBody"></div></article>';
+content.innerHTML='<style>.mic{max-width:850px;line-height:1.95;font-size:17px;overflow-wrap:anywhere}.mic h2{margin:2em 0 .65em;color:#135953;font-size:1.35em}.mic p{margin:1em 0;max-width:43em}.mic a{color:#08655c;text-decoration:underline;text-underline-offset:4px}.mic details,.mic .unit{background:white;border:1px solid #c8dedb;padding:13px 17px;margin:9px 0;border-radius:12px}.mic summary,.mic button{cursor:pointer;font-weight:650}.mic table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.94em}.mic th,.mic td{padding:10px;border:1px solid #ccdfdc;text-align:left;vertical-align:top}.mic th,.mic .flow{background:#dff2ed;color:#124f49}.mic .flow{padding:16px;border-radius:10px}.mic input[type=search]{padding:12px;width:100%;font:inherit}.mic small{display:block;color:#516868}.mic button,.mic label{display:inline-block;padding:8px 12px;margin:4px;background:#e6f4ef;color:#124f49;border:1px solid #b4cfc9;border-radius:8px;font:inherit}.mic .micro-case button{white-space:normal;text-align:left;max-width:100%;margin:4px 0;display:block;width:100%}.mic .micro-case button:not(:disabled):hover{background:#cbe9df}.mic .micro-case button:disabled{cursor:default}.mic canvas{max-width:100%;height:auto!important}.mic .raw{white-space:pre-line}.mic h1{font-size:clamp(1.7rem,4vw,2.6rem)}</style><article class="mic"><a href="'+base+'">微生物學目錄</a>　<a href="'+base+'/quiz">全科五題快寫</a><div class="detail-heading"><p class="eyebrow">'+(u?group(i)+' · '+(i+1)+' / 15':'MEDICAL MICROBIOLOGY')+'</p><h1 tabindex="-1">'+(u?u[0]:'微生物學')+'</h1></div><div id="microBody"></div></article>';
 const root=document.getElementById('microBody');window.scrollTo(0,0);
 const book='Murray、Rosenthal、Pfaller · Medical Microbiology 第 9 版。頁碼從 PDF 封面起算。';
 if(!u){
-root.innerHTML='<h2>從頭重學 · 已讀 '+microUnits.filter((_,j)=>done(j)).length+' / 15</h2><p class="flow">第一輪依序讀 01–03，理解檢驗、構造與藥物，再讀細菌 04–08。讀病毒前先讀 09，真菌從 14 開始。每章先遮住解析，口述三題的原因，再做精選題。隔天重答卡住的題，一週後做全科混合題。</p><p>'+book+' 本站以國考核心概念重組，表格列典型特徵，並非逐頁翻譯。原書 7–11 章可搭配<a href="#/subject/immunology">免疫學</a>，67–77 章另見<a href="#/subject/parasitology">寄生蟲學</a>。</p>'+detail('跨科原書索引','<ul>'+refs('7 8 9 10 11 67 68 69 70 71 72 73 74 75 76 77')+'</ul>')+'<input type="search" aria-label="搜尋章節與正文" placeholder="搜尋正文，例如 抗酸、HBV、IgG"><div id="microList"></div>';
-const list=t=>{let last='';root.querySelector('#microList').innerHTML=microUnits.map((x,j)=>{if(!(x.join(' ')+microDeep[j]+JSON.stringify(microTutorials[j].sections)+JSON.stringify(microClinicalLessons[j-3] || "")+(j===2?microAntibioticReading.replace(/<[^>]*>/g," "):"")+(j===1?microStructureReading.replace(/<[^>]*>/g," "):"")+(j===0?microDiagnosticCase.replace(/<[^>]*>/g," "):"")).toLowerCase().includes(t))return '';let g=group(j),h=g===last?'':'<h2>'+g+'</h2>';last=g;return h+'<div class="unit">'+link(j)+(done(j)?' ✓':'')+'<small>原書 Ch. '+x[1].split(' ').join('、')+' · '+microIDs[j].split('-')[0]+' 年精選題</small></div>'}).join('')||'找不到符合的章節'};list('');root.querySelector('input').oninput=ev=>list(ev.target.value.trim().toLowerCase());return}
+root.innerHTML='<h2>從頭重學 · 已讀 '+microUnits.filter((_,j)=>done(j)).length+' / 15</h2><p class="flow">第一輪依序讀 01–03，理解檢驗、構造與藥物，再讀細菌 04–08。讀病毒前先讀 09，真菌從 14 開始。每章先遮住解析，口述三題的原因，再做精選題。隔天重答卡住的題，一週後做全科混合題。</p><p>'+book+' 本站以國考核心概念重組，表格列典型特徵，並非逐頁翻譯。原書 7–11 章可搭配<a href="#/subject/immunology">免疫學</a>，67–77 章另見<a href="#/subject/parasitology">寄生蟲學</a>。</p>'+detail('跨科原書索引','<ul>'+refs('7 8 9 10 11 67 68 69 70 71 72 73 74 75 76 77')+'</ul>')+'<div class="micro-case"></div><input type="search" aria-label="搜尋章節與正文" placeholder="搜尋正文，例如 抗酸、HBV、IgG"><div id="microList"></div>';
+const list=t=>{let last='';root.querySelector('#microList').innerHTML=microUnits.map((x,j)=>{if(!(x.join(' ')+JSON.stringify(microCaseBank[j])+JSON.stringify(microExtraReviews.filter(r=>r.chapter===j+1))+microDeep[j]+JSON.stringify(microTutorials[j].sections)+JSON.stringify(microClinicalLessons[j-3] || "")+(j===2?microAntibioticReading.replace(/<[^>]*>/g," "):"")+(j===1?microStructureReading.replace(/<[^>]*>/g," "):"")+(j===0?microDiagnosticCase.replace(/<[^>]*>/g," "):"")).toLowerCase().includes(t))return '';let g=group(j),h=g===last?'':'<h2>'+g+'</h2>';last=g;return h+'<div class="unit">'+link(j)+(done(j)?' ✓':'')+'<small>原書 Ch. '+x[1].split(' ').join('、')+' · '+microIDs[j].split('-')[0]+' 年精選題</small></div>'}).join('')||'找不到符合的章節'};list('');root.querySelector('input').oninput=ev=>list(ev.target.value.trim().toLowerCase());mountMicroCases(root.querySelector('.micro-case'));return}
 const lines=('#'+microDeep[i]).split('\n'),p=s=>'<p>'+s+'</p>';
 const flow=['部位 → 檢驗對象 → 時間 → 預測值','膜與壁 → 染色 → 藥物通透性 → 遺傳變化','靶點 → 藥物 → 抗藥機轉 → 藥敏','排列 → catalase → 凝固酶或溶血 → 併發症','局部感染 → 毒素靶點 → 遠端症狀','黏膜 → 入血 → 補體與莢膜','水瀉或血便 → 分泌或損傷 → 腸外併發症','染色限制 → 細胞免疫 → 病程與檢驗','基因體 → mRNA → 蛋白 → 新顆粒','套膜 → 潛伏細胞 → 再活化或腫瘤','分節 → 表面蛋白 → 藥物與抗原變化','宿主 → 病媒 → 器官 → 重症時間點','抗原 → 抗體 → 核酸 → 病程','形態 → 深度 → 地理 → 藥物靶點','免疫缺陷 → 器官 → 組織形態 → 檢驗盲點'];
-root.innerHTML='<div class="flow">'+flow[i]+'</div>'+detail('原文書對照',book+'<ul>'+refs(u[1])+'</ul>'+(i===12?'<a href="https://www.cdc.gov/hepatitis-b/hcp/diagnosis-testing/">CDC · B 肝標記判讀</a>':''))+lines.filter(s=>s[0]!=='?').map(s=>s[0]==='#'?'<h2>'+s.slice(1)+'</h2>':p(s)).join('')+'<h2>把機轉用在題幹</h2>'+u[3].split('/').map(p).join('')+renderMicroTutorial(microTutorials[i])+microLessonTable(i)+microClinicalReading(i)+(i===2?microAntibioticReading:'')+(i===1?microStructureReading:'')+(i===0?microDiagnosticCase:'')+'<h2>鑑別與記憶</h2><table><tr><th>對象</th><th>辨認線索</th><th>延伸或例外</th></tr>'+u[4].split('|').map(row=>'<tr><td>'+row.split('~').join('</td><td>')+'</td></tr>').join('')+'</table><h2>閉書自測 · 自編</h2>'+lines.filter(s=>s[0]==='?').map(s=>detail(...s.slice(1).split('~'))).join('')+detail(u[5],u[6])+'<h2>歷屆試題</h2><div class="bank">載入題庫中…</div><p><label><input type="checkbox" id="microDone"> 已讀完本章（此瀏覽器）</label></p>'+(i?link(i-1)+'<br>':'')+(i<14?link(i+1):'<a href="'+base+'">回目錄</a>');
+root.innerHTML='<div class="flow">'+flow[i]+'</div>'+detail('原文書對照',book+'<ul>'+refs(u[1])+'</ul>'+(i===12?'<a href="https://www.cdc.gov/hepatitis-b/hcp/diagnosis-testing/">CDC · B 肝標記判讀</a>':''))+lines.filter(s=>s[0]!=='?').map(s=>s[0]==='#'?'<h2>'+s.slice(1)+'</h2>':p(s)).join('')+'<h2>把機轉用在題幹</h2>'+u[3].split('/').map(p).join('')+renderMicroTutorial(microTutorials[i])+microLessonTable(i)+microClinicalReading(i)+(i===2?microAntibioticReading:'')+(i===1?microStructureReading:'')+(i===0?microDiagnosticCase:'')+'<h2>鑑別與記憶</h2><table><tr><th>對象</th><th>辨認線索</th><th>延伸或例外</th></tr>'+u[4].split('|').map(row=>'<tr><td>'+row.split('~').join('</td><td>')+'</td></tr>').join('')+'</table><div class="micro-case"></div><h2>閉書自測 · 自編</h2>'+lines.filter(s=>s[0]==='?').map(s=>detail(...s.slice(1).split('~'))).join('')+detail(u[5],u[6])+'<h2>歷屆試題</h2><div class="bank">載入題庫中…</div><p><label><input type="checkbox" id="microDone"> 已讀完本章（此瀏覽器）</label></p>'+(i?link(i-1)+'<br>':'')+(i<14?link(i+1):'<a href="'+base+'">回目錄</a>');
 if (i === 0) {
   const pretest = root.querySelector('#micro-pretest');
   const output = root.querySelector('#micro-probability-result');
@@ -1446,11 +1947,12 @@ if (i === 0) {
   pretest.addEventListener('change', updateTable);
   updateTable();
 }
+mountMicroCases(root.querySelector('.micro-case'),microCaseBank[i]);
 const check=root.querySelector('#microDone');check.checked=done(i);check.onchange=()=>{try{localStorage.setItem('micro-read'+i,+check.checked)}catch{check.parentNode.append(' 無法儲存')}};
 const bank=root.querySelector('.bank');
 quizLoadBank('microbiology').then(all=>{
 if(!root.isConnected)return;
-const reviews = [microTutorials[i], ...(microClinicalLessons[i-3]?.reviews || [])];
+const reviews = [microTutorials[i], ...(microClinicalLessons[i-3]?.reviews || []), ...microExtraReviews.filter(r=>r.chapter===i+1)];
 const byId = new Map(reviews.map(review => [review.question, review]));
 const reviewedQuestions = reviews.map(review => all.find(q => q.id === review.question)).filter(Boolean);
 const pick=all.find(q=>q.id===microIDs[i]),re=new RegExp(u[2],'i'),related=all.filter(q=>q!==pick&&!byId.has(q.id)&&re.test(q.text)).reverse();
