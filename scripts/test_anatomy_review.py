@@ -79,6 +79,20 @@ with sync_playwright() as tool:
 }""")
  print(stats)
  assert not stats["errors"] and stats["count"]>=170
+ p.goto(f'http://127.0.0.1:{httpd.server_port}/index.html#/subject/anatomy/chapter/neuro2/topic/atlas')
+ p.wait_for_selector('.study-figure img')
+ widths=p.locator('.study-figure img').evaluate_all("""async imgs=>Promise.all(imgs.map(async i=>{i.loading='eager';await i.decode();return i.naturalWidth}))""")
+ print('neuro2 atlas',widths)
+ assert len(widths)==6 and min(widths)>600
+ p.evaluate("location.hash='#/subject/anatomy/quiz/neuro2'")
+ p.wait_for_selector('#quiz-submit')
+ assert p.locator('.quiz-question').count()==5
+ for i,k in enumerate('AADCC'):p.locator(f'input[name=q{i}][value={k}]').check()
+ p.locator('#quiz-submit').click()
+ p.wait_for_selector('#ar-check')
+ print('neuro2',p.locator('#quiz-score').inner_text())
+ assert not p.locator('#ar-retry').count()
+ assert p.locator('.quiz-result a[href*="/neuro2/topic/"]').count()>=5
  print('errors',errors[:6]);assert not errors
  b.close()
 httpd.shutdown()

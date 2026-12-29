@@ -23,6 +23,7 @@ const anatomyStudy = (() => {
  ['bones4/ankle','vessels2/leg'],['muscles1/neck-triangles','vessels2/jugular'],['muscles2/scalenes','bones3/ribs-wall'],
  ['muscles2/intercostals','vessels1/intercostal'],['muscles3/axillary-vessels','vessels1/axilla'],['muscles4/adductor-canal','vessels2/femoral'],
  ['muscles4/hand-intrinsics','vessels1/palmar'],['vessels1/renal','vessels2/renal-veins'],['vessels1/willis','neuro1/herniation'],
+ ['neuro1/layers','neuro2/stripes'],['neuro1/gray-white','neuro2/fibers'],['vessels1/willis','neuro2/territories'],['vessels1/carotid','neuro2/lacune'],['neuro1/herniation','neuro2/limbic'],
  ['vessels2/sinus','neuro1/folds'],['vessels1/carotid','neuro1/scalp']
  ];
  const notepage=/<figure\b[^>]*>[\s\S]*?<\/figure>/g;
@@ -85,7 +86,7 @@ const anatomyStudy = (() => {
   root.querySelectorAll('.study-banner').forEach(el=>el.remove());
   const due=studyChapters.flatMap(c=>memoryDue(c.id).map(([k])=>c.id+'/'+k.split(':')[1]));
   const total=Object.values(memoryLessonChapters).reduce((n,x)=>n+Object.keys(x).length,0);
-  root.querySelector('.detail-heading .intro').textContent='11 章 · '+total+' 個教學主題 · 每個主題有原圖對照、回想卡與情境練習。';
+  root.querySelector('.detail-heading .intro').textContent=studyChapters.length+' 章 · '+total+' 個教學主題 · 每個主題有原圖對照、回想卡與情境練習。';
   root.insertAdjacentHTML('beforeend','<section class="ar-panel"><h2>今天要複習什麼？</h2><div class="ar-actions">'+
     (due.length?btn(topicURL(...due[0].split('/')),'到期 '+due.length+' 張，從第一頁開始'):'<span>目前沒有到期卡片</span>')+
     (mistakes.length?btn(examURL('retry'),'重練 '+mistakes.length+' 題錯題'):'<span>章末錯題 0 題</span>')+'</div><label for="ar-find">搜尋全部章節</label><input class="study-search" id="ar-find" placeholder="試試：翼點、腹股溝、ACL、Monro"><div id="ar-results" aria-live="polite"></div></section><div class="ar-list">'+
