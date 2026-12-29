@@ -23,7 +23,7 @@ const anatomyStudy = (() => {
  ['bones4/ankle','vessels2/leg'],['muscles1/neck-triangles','vessels2/jugular'],['muscles2/scalenes','bones3/ribs-wall'],
  ['muscles2/intercostals','vessels1/intercostal'],['muscles3/axillary-vessels','vessels1/axilla'],['muscles4/adductor-canal','vessels2/femoral'],
  ['muscles4/hand-intrinsics','vessels1/palmar'],['vessels1/renal','vessels2/renal-veins'],['vessels1/willis','neuro1/herniation'],
- ['neuro1/layers','neuro2/stripes'],['neuro1/gray-white','neuro2/fibers'],['vessels1/willis','neuro2/territories'],['vessels1/carotid','neuro2/lacune'],['neuro1/herniation','neuro2/limbic'],
+ ['neuro2/papez','neuro3/circuits'],['neuro2/indirect','neuro3/nigra'],['neuro1/hydro','neuro3/pineal'],['neuro1/layers','neuro2/stripes'],['neuro1/gray-white','neuro2/fibers'],['vessels1/willis','neuro2/territories'],['vessels1/carotid','neuro2/lacune'],['neuro1/herniation','neuro2/limbic'],
  ['vessels2/sinus','neuro1/folds'],['vessels1/carotid','neuro1/scalp']
  ];
  const notepage=/<figure\b[^>]*>[\s\S]*?<\/figure>/g;
