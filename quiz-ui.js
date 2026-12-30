@@ -15,7 +15,11 @@ async function renderQuiz(id,setName){
  document.getElementById('top-title').textContent=subject[1]+' / 考古快寫';document.title=subject[1]+'考古快寫｜一階國考';document.querySelectorAll('.nav-subject').forEach(a=>{const active=a.dataset.id===id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});document.getElementById('home-link').classList.remove('active');document.getElementById('home-link').removeAttribute('aria-current');
  content.innerHTML=`<nav class="breadcrumb"><a href="#/">科目總覽</a><span>/</span><a href="#/subject/${id}">${subject[1]}</a><span>/</span><span>考古快寫</span></nav><h1 tabindex="-1">${subject[1]} · 考古快寫</h1><div id="quiz-app"><p role="status">載入題庫…</p></div>`;
  const app=document.getElementById('quiz-app');
- try{const [bank,manifest]=await Promise.all([quizLoadBank(id),quizManifestPromise]);if(generation!==quizGeneration)return;
+ try{
+ const [primary,manifest]=await Promise.all([quizLoadBank(id),quizManifestPromise]);
+ // Chapter reviews can include histology. Keep random draws and cached banks separate.
+ const needsHistology=fixed && fixed.ids.some(qid=>!primary.some(q=>q.id===qid));
+ const bank=needsHistology?primary.concat(await quizLoadBank('histology')):primary;if(generation!==quizGeneration)return;
  app.innerHTML=`<section class="quiz-panel"><p>每回隨機五題，不重複抽題。更正答案優先計分；一律給分題依官方規則計入。</p><p class="quiz-note">本科 ${bank.length} 題。科目分類為學習整理，考選部原卷仍維持當年醫學（一）／（二）。跨科題依原卷出題區段歸類。圖像直接呈現原題 PDF。歷年題目依當年官方答案計分。</p><div class="quiz-actions"><label>年度<select id="quiz-year"><option value="">全部年度</option>${[...new Set(bank.map(q=>q.year))].sort((a,b)=>b-a).map(y=>`<option value="${y}">${y} 年</option>`).join('')}</select></label><label>場次<select id="quiz-session"><option value="">全部場次</option><option value="1">第一次</option><option value="2">第二次</option></select></label><button id="quiz-start" class="quiz-button">隨機抽五題</button><a href="#/archive" class="quiz-button secondary">年度原卷與答案</a></div><p id="quiz-pool" role="status"></p></section>${YMExplanations.panel()}<div id="quiz-round"></div>`;YMExplanations.bind(app);
  if(fixed){
   app.querySelector('.quiz-panel').hidden=true;
