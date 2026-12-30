@@ -193,6 +193,26 @@ with sync_playwright() as tool:
  p.wait_for_selector('#ar-check')
  print('neuro7 retry',p.locator('#quiz-score').inner_text())
  assert not p.locator('#ar-retry').count()
+ p.goto(f'http://127.0.0.1:{httpd.server_port}/index.html#/subject/anatomy/chapter/neuro8/topic/atlas')
+ p.wait_for_selector('.study-figure img')
+ widths=p.locator('.study-figure img').evaluate_all("""async imgs=>Promise.all(imgs.map(async i=>{i.loading='eager';await i.decode();return i.naturalWidth}))""")
+ print('neuro8 atlas',widths)
+ assert len(widths)==7 and min(widths)>600
+ p.evaluate("location.hash='#/subject/anatomy/quiz/neuro8'")
+ p.wait_for_selector('#quiz-submit')
+ assert p.locator('.quiz-question').count()==5
+ for i,k in enumerate('CACDA'):p.locator(f'input[name=q{i}][value={k}]').check()
+ p.locator('#quiz-submit').click()
+ p.wait_for_selector('#ar-retry')
+ print('neuro8',p.locator('#quiz-score').inner_text())
+ assert p.locator('.quiz-result a[href*="/neuro8/topic/"]').count()>=5
+ p.locator('#ar-retry').click()
+ p.wait_for_function('document.querySelectorAll(".quiz-question").length===1')
+ p.locator('input[name=q0][value=C]').check()
+ p.locator('#quiz-submit').click()
+ p.wait_for_selector('#ar-check')
+ print('neuro8 retry',p.locator('#quiz-score').inner_text())
+ assert not p.locator('#ar-retry').count()
  print('errors',errors[:6]);assert not errors
  b.close()
 httpd.shutdown()
