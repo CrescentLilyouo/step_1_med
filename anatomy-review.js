@@ -36,7 +36,10 @@ const anatomyStudy = (() => {
  let rotation=1;
  for(const [id,g] of Object.entries(chapters)){
   const c=lookup(id),refs=[sources(...g.ref),...(extra[id]||[]).map(i=>sources(...refList[i]))];
-  g.exam.forEach(([qid,t,label,why])=>examById.set(qid,{id,t,label,why}));
+  g.exam.forEach(([qid,t,label,why])=>{
+   if(!examById.has(qid))examById.set(qid,[]);
+   examById.get(qid).push({id,t,label,why});
+  });
   const lessons=memoryLessonChapters[id]??={},practice=musclesPractice[id]??={};
   const guide=musclesLearning[id]??={goal:g.title,paths:g.path.map(([n,ts])=>[n,'',ts]),checks:[],tasks:{},related:[]};
   for(const [tid,question,yes,no1,no2,hook,q1,a1,q2,a2,limit] of g.rows){
@@ -72,7 +75,12 @@ const anatomyStudy = (() => {
   try{const results=read();results[qid]=ok;localStorage.setItem(key,JSON.stringify(results));return true;}catch{return false;}
  }
  function examNote(qid){
-  const x=examById.get(qid);return x?'<p><strong>解題思路｜'+esc(x.label)+'</strong></p><p>'+esc(x.why)+'</p>回讀：'+topicLink(x.id,x.t):'';
+  const notes=examById.get(qid);
+  if(!notes)return '';
+  const chapter=location.hash.split('/')[4];
+  const x=notes.find(n=>n.id===chapter)||notes[0];
+  const links=[x,...notes.filter(n=>n!==x)].map(n=>(notes.length>1?'第 '+lookup(n.id).n+' 章 · ':'')+topicLink(n.id,n.t));
+  return '<p><strong>解題思路｜'+esc(x.label)+'</strong></p><p>'+esc(x.why)+'</p>回讀：'+links.join('、');
  }
  const failed=()=>{const results=read();return [...examById.keys()].filter(q=>results[q]===false)};
  function round(name){
