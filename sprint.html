@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一階衝刺｜01.16</title>
+<link rel="stylesheet" href="quiz.css">
+<style>
+:root{--ink:#132f39;--teal:#006c63;--line:#d6e3e1;--dim:#516971;--sea:#e5f4ed;--gold:#f7ca75}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:var(--ink);font:16px/1.7 system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+a,button{color:var(--teal);font:inherit;font-weight:650;text-underline-offset:4px;cursor:pointer}button,.btn{border:1px solid #c7dad6;background:white;border-radius:10px;padding:9px 15px;display:inline-block;text-decoration:none}button:hover,.btn:hover{border-color:var(--teal);background:#ebf5f2}button:disabled{opacity:.55;cursor:default}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #cf8025}
+nav{background:white;border-bottom:1px solid var(--line)}nav div,main,footer,#warning{max-width:1060px;margin:auto;padding:0 24px}nav div,.row,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav div{min-height:72px;gap:24px}nav a{text-decoration:none;color:var(--dim);padding:8px 0}nav a.active{box-shadow:inset 0 -3px var(--teal);color:var(--teal)}.brand{margin-right:auto;color:var(--ink);font-size:18px;font-weight:800}.brand b{background:var(--ink);color:white;padding:4px 9px;border-radius:8px;margin-right:8px}
+main{margin:28px auto}footer{font-size:14px;color:var(--dim);padding-bottom:36px}.row{justify-content:space-between}.actions{margin:14px 0 0}.hero{background:#103e43;color:white;border-radius:22px;padding:30px 34px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px}.hero p{color:#d1e9e6;margin:8px 0}.hero .tag{color:#a9dfcb}.hero a{color:white}.hero .btn{background:var(--gold);color:#342a1a;border:none}.ring{--p:0;width:138px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--gold) var(--p),#3f6063 0);display:grid;place-items:center}.ring div{border-radius:50%;width:122px;height:122px;background:#103e43;display:grid;align-content:center;justify-items:center}.ring strong{font:600 36px Georgia}.ring small{color:#cde2dc}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,4vw,36px);line-height:1.35;letter-spacing:-.02em;margin:6px 0}h2{font-size:21px;line-height:1.5}h3{font-size:18px}p+p{margin-top:8px}.tag,small,.muted,.source{font-size:14px;color:var(--dim)}.tag{font-weight:750;letter-spacing:.08em;color:var(--teal)}.head{margin:28px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel,details.card,.day{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.panel p{margin-top:7px}.panel+.panel,.card+.card{margin-top:12px}.grid>.panel{margin:0}.day{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:18px;align-items:center;margin:9px 0;padding:17px 20px}.date{font-weight:750;font-size:19px;font-variant-numeric:tabular-nums}.day.now{border-color:#1a887c;box-shadow:inset 4px 0 var(--teal)}.day.done{background:#ebf3ef}.day a{margin-right:15px;display:inline-block;font-size:15px}.day p{margin:3px 0}.progress{height:6px;border-radius:12px;overflow:hidden;background:#e7efed;margin:12px 0}.progress div{background:var(--teal);height:100%}.primary,.selected,.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.primary:hover,.selected:hover,.btn.primary:hover{background:#104b47}.soft{background:var(--sea);border-color:transparent}.bad,#warning,.warn{color:#a33318}.good{color:var(--teal)}.pill{border-radius:8px;background:#e9f3f0;color:var(--teal);padding:3px 9px;font-size:14px;font-weight:650}.warm{background:#fff1d5;color:#7d4b00}
+summary{cursor:pointer;font-weight:700;color:var(--teal)}.card summary{font-size:18px;color:var(--ink)}summary small{font-weight:500;display:block;margin-left:20px;margin-top:3px}.card p{margin-top:14px}.recall{margin:16px 0 8px;padding:14px 16px;background:#edf7f4;border-radius:11px}.recall summary{font-size:16px;color:#04574f}.recall[open] p{border-top:1px solid #b2d8d0;padding-top:10px}.source{margin-top:18px}.search{width:100%;padding:13px 15px;background:white;border:1px solid #b6cfcb;border-radius:12px;font:inherit;margin-top:18px}.num{font:600 27px Georgia;color:var(--teal);padding-right:6px}.strip{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.strip a{text-decoration:none;border:1px solid #c9dfda;border-radius:9px;padding:7px 12px}.strip a.active{color:white;background:var(--teal)}.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:12px}.sheet button{padding:6px 1px}.sheet .err{background:#ffebdf;border-color:#d9a38c;color:#983e23}.sheet .flag{box-shadow:inset 0 -4px #d99219}.sheet .here{outline:2px solid var(--ink)}.options{display:flex;gap:10px;margin:16px 0}.options button{flex:1;font-size:19px}.pre{white-space:pre-wrap;line-height:1.75;font-size:17px}.quiz-question{margin:12px 0;overflow:hidden}.quiz-image:empty{display:none}.quiz-image{overflow:auto}.quiz-question canvas{margin:0 auto}.quiz-question .zoom canvas{max-width:none}.timer{font-variant-numeric:tabular-nums;font-weight:700}.quiz-question .source{margin:6px 0 12px}.bar{border-left:4px solid #ddb15a;background:#fff6e4;padding:14px;border-radius:5px;margin:12px 0}#warning:not(:empty){padding:10px 20px;background:#fff0dc}.compact{font-size:14px;padding:6px 11px}.grid b{color:var(--teal)}.readlink{display:block;padding:6px 0}.reviewline{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:720px){main,nav div,footer{padding:0 14px}main{margin:16px auto}nav div{gap:0 16px;padding-bottom:6px;justify-content:space-between;min-height:0}nav a{font-size:15px}.brand{width:100%;padding:12px 0 2px;font-size:16px}.hero{padding:20px;display:block}.ring{display:none}.grid{grid-template-columns:1fr}.panel,.quiz-question,details.card{padding:16px}.day{grid-template-columns:1fr auto;gap:5px;padding:14px}.day>div:nth-child(2){grid-column:1/-1;grid-row:2}.date small{margin-left:12px}.date br{display:none}.day button{padding:5px 10px}.actions{gap:7px}button,.btn{padding:9px 11px}.pre{font-size:16px}.strip a{font-size:15px;padding:6px 10px}.quiz-image{margin-inline:-8px}}
+@media print{nav,button,.strip,.actions,.search,footer{display:none}.card{break-inside:avoid}body{background:white}}
+</style></head>
+<body><nav><div><a class="brand" href="./#/"><b>Ⅰ</b> 一階國考　<span class="muted">回科目總覽 ↗</span></a><a href="#plan">讀書表</a><a href="#learn">考點</a><a href="#exam">模考</a><a href="#review">錯題本</a></div></nav><div role="status" id="warning"></div><main id="root">正在開啟衝刺專區…</main>
+<footer>進度只存於這台裝置的同一瀏覽器。請避免無痕模式或清除網站資料。<br>本站為考試複習筆記，臨床決策請查閱最新指引。 <a href="./#/archive">歷屆原卷與官方答案</a>　<a href="#refs">資料來源與統計方法</a></footer>
+<script src="pdf.min.js"></script><script src="quiz-core.js"></script><script src="quiz-ui.js"></script><script src="ym-explanations.js"></script>
+<script>const sources=[["CDC｜RR 與 OR","https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section5.html"],["CDC｜研究設計與偏差","https://www.cdc.gov/field-epi-manual/php/chapters/design-conduct-analyze-field-studies.html"],["篩檢與預測值","https://pmc.ncbi.nlm.nih.gov/articles/PMC8451278/"],["NCI｜腫瘤基因","https://www.cancer.gov/about-cancer/understanding/what-is-cancer"],["Utah WebPath｜發炎","https://webpath.med.utah.edu/INFLHTML/INFLIDX.html"],["Merck｜腎絲球疾病","https://www.merckmanuals.com/professional/nephrology/glomerular-disorders/overview-of-glomerular-disorders"],["CDC DPDx｜囊尾幼蟲症","https://www.cdc.gov/dpdx/cysticercosis/"]]</script>
+<script>
+'use strict';
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';
+const notes=`
+@physiology|生理|BRS 7e 心血管章（PDF 91）・Guyton 14e 心輸出量與腎灌流（PDF 266）・站內七章
+心室壓容環|心輸出,心室,收縮力,搏出,搏量,心搏量,動脈壓,心臟,preload,afterload|先找兩個寬度端點。右邊 EDV 是射血前充填量，左邊 ESV 是射完剩下的量。SV＝EDV−ESV，EF＝SV/EDV，CO＝HR×SV。|其他條件固定，主動脈壓突然升高，左室要先花更多時間升壓，這一搏射得少，ESV ↑、SV ↓。收縮力提高則能排得更空，ESV ↓。靜脈回流增加先把右界往右推。|EDV 120 mL、ESV 50 mL、HR 75，CO 和 EF？|每搏 70 mL，CO＝5250 mL/min＝5.25 L/min，EF 約 58%。先看單位，別把每搏量當每分鐘量。
+心電與傳導|心肌,動作電位,心電,節律,心跳,心率,竇房,交感|心室肌第 0 期靠快速 Na⁺ 內流，第 2 期 Ca²⁺ 內流與 K⁺ 外流平衡，第 3 期 K⁺ 外流。竇房結第 4 期會自動去極化，第 0 期主要靠 L 型 Ca²⁺。|β₁ 經 cAMP 加快節律，M₂ 使節律變慢。PR 受房室結傳導影響，QRS 看心室去極，QT 涵蓋心室去極到再極。|房室結傳導變慢，最先想哪個間期？|PR 延長。QRS 變寬優先想心室內傳導；不要把結細胞與心室肌的第 0 期混用。
+血流與反射|血流,血管,血壓,周邊阻力,靜脈,運動|平均動脈壓減右房壓約等於 CO×TPR。定壓差、層流下 R ∝ 1/r⁴。小動脈主要調阻力，靜脈主要調容量。|突然站起 → 下肢蓄血 → 回心血量與搏出量下降 → 壓力受器放電減少 → 交感增加。頸動脈竇傳入走 IX，主動脈弓走 X。|半徑減半，壓差不變，流量如何？|阻力變 16 倍，流量剩 1/16。若題目問長期血壓，還要考慮腎臟調節體液。
+通氣與灌流|呼吸,肺,氧氣,氧分壓,二氧化碳,通氣,低氧,血氧|肺泡通氣＝（潮氣量−死腔量）×頻率。代謝固定時，PaCO₂ 與肺泡通氣反比。V/Q 的分子是氣，分母是血。|氣道完全堵塞而仍有血流 → V/Q＝0，分流，給氧改善有限。肺栓塞使局部有氣無血 → V/Q 趨近無限大。直立時肺尖血流下降比例更大，V/Q 高。|500×12 與 250×24，每口死腔 150 mL，哪個排 CO₂ 好？|前者 4.2 L/min，後者 2.4。分鐘通氣相等，淺快呼吸浪費在死腔的比例更高。
+血氧含量與曲線|血紅素,血紅蛋白,氧合,血氧,氧氣,hemoglobin|CaO₂ 約等於 1.34×Hb×SaO₂＋0.003×PaO₂（飽和度用小數）。血氧分壓反映溶解氧，運送量主要看血紅素。|酸、熱、CO₂ 與 2,3-BPG 上升使曲線右移，P50 ↑，組織較容易卸氧。胎兒 Hb 結合 2,3-BPG 較弱，曲線偏左。|單純貧血且肺功能正常，PaO₂ 與總含氧量如何？|PaO₂ 可正常，總含氧量下降。CO 中毒也可有正常 PaO₂，剩餘可用位置更難卸氧。
+腎清除與濾過|腎,廓清,清除率,過濾率,濾過,菊糖,肌酸酐,尿液|Cₓ＝Uₓ×V/Pₓ。濾過負荷＝GFR×Pₓ（自由濾過物質）。菊糖估 GFR，肌酸酐少量分泌而略高估，低濃度 PAH 估有效腎血漿流量。|FF＝GFR/RPF。入球收縮兩者都下降；適度出球收縮使 RPF 降、腎絲球毛細血管壓升，FF 上升。過強時 GFR 也可下降。|菊糖尿濃度 60、血濃度 1，尿流量 2 mL/min，RPF 600，FF？|GFR＝120 mL/min，FF＝20%。若給的是腎血流量，先乘（1−Hct）換成血漿流量。
+沿腎元找作用點|腎小管,腎元,鈉,再吸收,醛固酮,抗利尿,集尿,亨利|近端等滲回收大多數 Na⁺、水與 HCO₃⁻。薄下降支透水，粗上升支用 NKCC2 搬鹽、幾乎不透水，遠曲小管早段用 NCC。|集尿管主細胞受醛固酮刺激，ENaC 回收 Na⁺ 並促進排 K⁺。ADH 透過 V₂、cAMP 使 AQP2 移到管腔側，利用髓質梯度回收水。|缺乏 ADH，尿量與尿滲透壓？|尿多而稀。若腎對 ADH 無反應，補類似物後濃縮效果也差。接著對照藥理利尿劑。
+酸鹼三步|酸鹼,酸中毒,鹼中毒,碳酸氫,pH值,HCO,PCO2,PaCO|先判 pH 方向，再找使它偏移的變項。HCO₃⁻ 下降致酸，PaCO₂ 上升致酸。代謝性酸中毒再算 AG＝Na−Cl−HCO₃。|Winter 公式僅用於代謝性酸中毒。預期 PaCO₂＝1.5×HCO₃＋8 ±2。實測高於預期表示另有呼吸性酸中毒，低於預期表示另有呼吸性鹼中毒。|Na 140、Cl 104、HCO₃ 12、PaCO₂ 40，怎麼拆？|AG 24 升高，預期 24～28，實測 40 太高。即使 40 在一般範圍，對這位病人仍代表通氣代償不足，合併呼吸性酸中毒。
+神經與肌肉|神經,肌肉,骨骼肌,突觸,鈣離子,肌纖維,肌漿|靜止膜電位主要受 K⁺ 通透性影響。細胞外 K⁺ 升高使膜去極化，持續去極化反會讓 Na⁺ 通道失活。突觸前 Ca²⁺ 進入促進囊泡融合。|骨骼肌 DHPR 機械耦聯 RyR1；心肌靠外來鈣觸發 RyR2 釋鈣。兩者都靠 troponin C，平滑肌用 calmodulin→MLCK。|拿掉細胞外鈣，心肌與骨骼肌單次收縮何者受影響大？|心肌。別把神經末梢釋出 ACh 所必需的外鈣，與直接刺激肌纖維的實驗混在一起。
+腸胃分泌|胃,胰液,腸,膽汁,消化,secretin|胃酸靠壁細胞 H⁺/K⁺ ATPase。ACh、gastrin 主要升 Ca²⁺，histamine 經 H₂ 升 cAMP。主細胞分泌 pepsinogen。|酸到十二指腸刺激 S 細胞分泌 secretin，胰管分泌 HCO₃⁻。脂肪酸及胺基酸刺激 I 細胞分泌 CCK，增加胰酶、收縮膽囊、減慢胃排空。|胰管與腺泡各提供什麼？|管給鹼、泡給酶。末端迴腸還負責膽鹽與內在因子結合的 B12 回收。
+內分泌與生殖|激素,荷爾蒙,甲狀腺,胰島素,卵巢,卵泡,生長素,腎上腺,黃體,泌乳|先畫下視丘→腦下垂體→靶器官。原發性甲狀腺低下是游離 T4 低而 TSH 高。PTH 促遠端回收鈣、抑近端回收磷並增加活性維生素 D。|LH 刺激卵泡膜細胞產雄激素，FSH 促顆粒細胞芳香化。持續高雌二醇改為正回饋引發 LH 高峰，排卵後黃體素使基礎體溫上升。|切除副甲狀腺後，血鈣與血磷往哪走？|腎功能正常時，失去保鈣排磷作用，低鈣高磷。比較維生素 D 缺乏繼發 PTH 上升時的磷。
+@biochemistry|生化|Harper’s 31e 第 18 章（PDF 175）・站內 29 章
+酵素圖判讀|酵素動力,酶動力,催化,Km,Vmax,抑制劑,受質|Km 是達半最大速率時的受質濃度。競爭抑制能以大量受質克服，表觀 Km ↑，Vmax 不變。純非競爭抑制減少有效酵素，Vmax ↓、Km 不變。|反競爭只結合 ES，Km 和 Vmax 同比例下降。雙倒數圖 y 截距 1/Vmax、x 截距 −1/Km，斜率 Km/Vmax。|雙倒數線平行且 y 截距升高？|反競爭。混合型未必保持 Km 固定，看到非競爭要注意是否為純型。
+禁食與糖解|糖解,糖質新生,醣解,果糖,丙酮酸,糖異生,血糖,葡萄糖,升糖素|肝臟禁食時 glucagon→cAMP→PKA，使肝型 PFK-2/FBPase-2 磷酸化，F2,6BP ↓，PFK-1 少了活化，FBPase-1 少了抑制。|逆走糖解要繞過三個不可逆點。丙酮酸先靠 biotin、ATP 變 OAA，再靠 PEPCK、GTP 變 PEP。另兩站是 FBPase-1 與 G6Pase。|偶數碳脂肪酸能淨產葡萄糖嗎？|人體無法把 acetyl-CoA 淨轉成葡萄糖。三酸甘油酯的甘油可以，奇數碳末端 propionyl-CoA 也可經 succinyl-CoA 進入。
+肝醣儲積與紅血球|肝醣,肝糖,糖原,肝醣症,磷酸戊糖,磷酸五碳,磷酸葡萄糖,NADPH,glutathione|肝有 G6Pase 供血糖，肌肉留 G6P 自用。I 型 G6Pase 系統缺陷 → 空腹低血糖、乳酸高、肝大。II 型溶小體酸性 α-glucosidase 缺陷 → 心肌與骨骼肌。|III 型去分支酶缺陷留下短分支；V 型肌糖原磷酸化酶缺陷使運動後乳酸上升不足。紅血球靠 PPP 供 NADPH 維持還原型 glutathione。|G6PD 與 G6Pase 缺陷怎麼分？|G6PD 走 PPP，氧化壓力下溶血；G6Pase 是放出游離葡萄糖的最後一步，缺陷以禁食不耐為主。
+呼吸鏈與能量|粒線體,呼吸鏈,電子傳遞,氧化磷酸,ATP,檸檬酸,三羧酸,NADH|NADH 從 I 進，succinate 經 II 到 CoQ。I、III、IV 泵質子，II 不泵。IV 將氧還原為水。每 NADH 約 2.5 ATP，FADH₂ 約 1.5。|抑制 ATP synthase 使質子堆積、電子流變慢。解偶聯使梯度流失，受質足夠時耗氧增、產熱增、ATP 產率降。|抑制 I，改給 succinate 能否救回部分耗氧？|可以繞過 I，但若阻斷 IV，兩條路都無法交給氧。
+脂肪與脂蛋白|脂肪,脂質,脂蛋白,膽固醇,酮體,肉鹼,三酸甘油,β氧化,LDL|進食時 ACC 用 biotin 做 malonyl-CoA，抑制 CPT-I 避免長鏈脂肪酸同時進粒線體氧化。禁食時肝把多餘 acetyl-CoA 做成酮體。|乳糜微粒 B48 運飲食脂質，VLDL 的 B100 來自肝。C-II 開 LPL 水解 TG，E 讓殘粒回肝，LDL 用 B100 辨識受體。|肝做酮體為何自己不用？紅血球又為何不用？|肝缺 SCOT，紅血球沒粒線體。禁食時低血糖卻低酮，要考慮脂肪酸氧化障礙。
+尿素與胺基酸|尿素,氨基酸,胺基酸,氨,苯丙,苯酮,同半胱,甲硫,甲基丙二,嘌呤,嘧啶|尿素兩個氮來自游離氨與 aspartate。粒線體 CPS I 受 N-acetylglutamate 活化，OTC 把 carbamoyl phosphate 交給 ornithine 形成 citrulline。|OTC 缺陷讓多餘原料流到嘧啶合成，尿乳清酸升高。CPS I 缺陷缺少原料。UMP synthase 缺陷也高乳清酸，重點是巨球性貧血而無典型高氨。|高血氨、低 citrulline、尿乳清酸高，優先選誰？|OTC。把胞質的 CPS II 分開記，它用 glutamine 合成嘧啶。
+維生素輔酶|維生素,葉酸,輔酶,vitamin,biotin,thiamine,維他命,磷酸吡|B1 的 TPP 用於 PDH、α-KGDH、支鏈酮酸去氫酶與 transketolase。B6 的 PLP 常見於轉胺、脫羧與 ALA 合成。B7 攜 CO₂。|B9 轉一碳單位。B12 用於 methionine synthase 及 methylmalonyl-CoA mutase。B12 或葉酸不足均可讓 homocysteine 上升。|巨球性貧血合併 MMA 上升，要分向哪邊？|在這兩者中選 B12。再看有無神經症狀。脂溶性 A、D、E、K 的吸收依賴脂肪消化與膽鹽。
+核酸與修復|DNA,複製,修復,突變,端粒,核苷酸,去氧核糖,錯配,錯誤配對|DNA 聚合往 5′→3′，校讀外切往 3′→5′。落後股每段要起始，ligase 封缺口。複製後才發現的鹼基錯配靠 MMR。|UV 造成嘧啶二聚體 → NER 切一段，缺陷聯想 XP。單一受損鹼基 → BER 先由 glycosylase 移除鹼基。雙股斷裂，有姐妹染色單體才適合同源重組。|腫瘤有 microsatellite instability，先查哪類缺陷？|錯配修復 MMR，例如 MLH1、MSH2。不要看到 DNA 損傷就一律選核苷酸切除。
+轉錄翻譯與實驗|RNA,轉錄,轉譯,翻譯,核糖體,核醣體,蛋白質,轉漬,PCR,基因表現|真核 Pol I 做大部分 rRNA，II 做 mRNA 前驅物，III 做 tRNA 與 5S。成熟 mRNA 多有 5′ cap、剪接及 3′ poly(A)。|核糖體沿 mRNA 5′→3′，蛋白 N→C。A 位接新 tRNA，P 位持肽，E 位離開。Southern 查 DNA、Northern 查 RNA、Western 查蛋白。|mRNA 量正常但蛋白低，下一步想什麼？|翻譯效率或蛋白降解。先確認題目究竟量的是哪一層，別用 Northern 直接推蛋白量。
+訊息傳遞|訊息,受體,蛋白激酶,磷酸化,胰島素,cAMP,G蛋白,訊號|Gs 促進腺苷酸環化酶，cAMP 上升開 PKA；Gi 相反。Gq 開 PLC，PIP₂ 分成 IP₃ 與 DAG，前者放鈣，後者參與活化 PKC。|胰島素受體本身具酪胺酸激酶活性，IRS→PI3K→Akt 讓肌肉與脂肪 GLUT4 上膜。GH 與 prolactin 用受體相關的 JAK/STAT。|肝細胞攝糖是否也靠 GLUT4 上膜？|肝以 GLUT2 為主。胰島素仍能改變肝內代謝方向，運輸模式與酵素調節要分開。
+@anatomy|解剖|M64 D1–D8・站內解剖筆記，頁碼均為 PDF 頁
+神經路徑與交叉|脊髓,腦幹,丘腦,神經核,內囊,皮質,小腦,基底核,延腦,中腦,傳導,脊丘|先看感覺種類再找交叉。後柱傳精細觸覺、震動與本體覺，在延腦交叉。痛溫覺進脊髓後約一兩節內經前白連合交叉。|皮質脊髓徑多數纖維在延腦錐體交叉。腦幹若同側顱神經異常加對側肢體異常，先用顱神經定位高度。|右半脊髓受損，以下運動、震動、痛溫怎麼分？|右側運動與震動覺受損，左側痛溫覺自病灶稍下方開始受損。畫三條線並各標一次交叉。
+顱底與副交感|顱,眼,舌,顏面,耳,鼓,咽,三叉,副交感,翼,下頜,頸,唾液|D6 頁 60 起。眼眶上裂有 III、IV、V1、VI；視神經管是 II 與眼動脈。V2 過圓孔，V3 過卵圓孔。頸靜脈孔有 IX、X、XI。|III→睫狀節；VII→翼腭節（淚腺）及下頷下節（下頷下、舌下腺）；IX→耳節→腮腺。節後纖維常借道 V 的分支。|舌前 2/3 一般感覺與味覺各走哪條？|一般感覺走舌神經 V3，味覺多走鼓索 VII。損傷位置要看鼓索是否已匯入。搭配胚胎咽弓。
+臂叢與手部動作|臂,腕,正中神經,橈,尺神經,腋,肩,拇指,手指,手掌,食指,肱|D4 講義頁 41–52。先按根、幹、分支、束、終支畫臂叢。後束出腋與橈神經，外側與內側束各給一根組成正中神經。|外科頸傷腋，三角肌外展弱；肱骨幹橈神經溝傷橈，腕伸弱；內上髁傷尺，指間分合弱；腕隧道壓正中，拇對掌弱。|手指外展、內收都差，哪條神經？|骨間肌走尺神經深支。背側外展 DAB、掌側內收 PAD。腕隧道病變常保留魚際表面感覺，因掌皮支繞過隧道。
+下肢定位|膝,腓,脛,足,趾,大腿,股神經,股骨,臀,膕,踝,下肢,韌帶|D3 頁 35–42、50–55。股神經伸膝，閉孔神經主內收，臀上神經支配臀中、小肌穩定骨盆。膕窩中央由淺入深為神經、靜脈、動脈。|腓骨頸傷總腓神經會一併影響深腓的背屈及淺腓的外翻。第一趾蹼找深腓，足底找脛神經分支。|右腳單腳站，左骨盆下垂，問題在哪側？|支撐側右臀中、小肌或右臀上神經。下垂側與病灶側相反。若足下垂兼內翻也弱，留意 L5 根。
+胸腔與縱膈|心,肺,氣管,胸,縱膈,肋,主動脈,膈,橫膈|D8 頁 11、29、44 起。肺根前膈神經、後迷走神經。右喉返繞右鎖骨下動脈，左喉返繞主動脈弓、鄰動脈韌帶。|心包橫竇在升主動脈與肺動脈幹後方、上腔靜脈前方。LAD 灌前室間隔，PDA 的來源決定冠狀動脈優勢型。|主動脈弓擴大伴聲音沙啞，哪條神經最可疑？|左喉返神經。若題幹變成中央橫膈或纖維心包痛轉移到肩，改想膈神經 C3–5。
+腹股溝與腸道血供|腹,腸,胃,肝,脾,胰,膽,腎,門靜脈,腸繫膜|D1 頁 10–12、39 起。腹壁下血管外側進深環是間接疝；內側穿 Hesselbach 三角是直接疝。三角由腹直肌外緣、腹壁下血管、腹股溝韌帶圍成。|腹腔幹供前腸，SMA 供中腸到橫結腸近 2/3，IMA 供後腸。胃小彎左右胃動脈，大彎左右胃網膜動脈。|向陰囊突出且經深環，與腹壁下動脈的相對位置？|外側。若腫塊在腹股溝韌帶下方、股靜脈內側，優先定位股管。
+骨盆會陰與背部|骨盆,會陰,陰部,子宮,尿道,前列腺,攝護腺,膀胱,直腸,陰莖,肛,椎,枕下|D2、D5。輸尿管在子宮頸附近從子宮動脈下方通過，男性則從輸精管下方通過。陰部神經繞坐骨棘，出大坐骨孔再入小坐骨孔。|S2–4 骨盆內臟神經是副交感，促排尿；陰部神經是體神經，控制外括約肌。背部深層固有肌由脊神經後支支配。|坐骨棘附近阻斷陰部神經，會直接麻痺逼尿肌嗎？|不會。先分體神經與自主神經，再區分外括約肌與平滑肌。枕下三角內容還要記椎動脈與 C1 後支。
+@embryology|胚胎|M64 E1–E3・Langman 14e，頁碼均為 PDF 頁
+時間與胚層|胚層,胚胎,外胚,中胚,內胚,神經嵴,神經脊,神經管,著床,胎盤,垂體|E1 一般頁 6–15。第 2 週雙層胚盤，第 3 週原條形成三胚層，第 3–8 週器官形成。受精齡通常比末次月經起算的孕齡少約 2 週。|神經管給中樞神經、視網膜、神經垂體；神經嵴給周邊神經節、Schwann、黑色素細胞、腎上腺髓質。表面外胚層給水晶體、Rathke 囊。|前後葉都在腦下垂體，來源相同嗎？|前葉由口腔外胚層的 Rathke 囊，後葉由間腦向下突出。神經嵴衍生物可用「周、黑、髓」起記。
+咽弓與咽囊|咽,舌,嚼,顎,腮,甲狀腺,耳,頭頸,顏面|E2 頭頸頁 4–8、Langman 頁 304。弓看肌與神經。第一弓咀嚼 V3，第二弓表情 VII，第三弓莖突咽肌 IX，第四弓環甲肌喉上神經外支，第六弓多數喉內肌喉返神經。|囊看上皮與腺體。第一囊中耳腔與耳咽管，第二囊扁桃體上皮，第三囊胸腺與下副甲狀腺，第四囊上副甲狀腺。|為何第三囊反而形成下方的副甲狀腺？|跟著胸腺下降得較遠。題目若改成外耳道，要從第一咽溝找，不要選第一囊。
+心血管與出生轉換|心,動脈,靜脈,血管,臍,循環|E2 心血管頁 12–18。第 3 對動脈弓形成總頸與近端內頸，第 4 左主動脈弓一段、右近端右鎖骨下，第 6 近段形成肺動脈、左遠段留動脈導管。|出生後肺阻力下降，左房壓高過右房使卵圓孔功能性關閉。動脈導管變動脈韌帶，左臍靜脈變肝圓韌帶。|正中臍韌帶與成對的內側臍韌帶？|正中是尿膜管；兩旁內側是閉鎖的遠端臍動脈，近端仍供應上膀胱動脈。外側臍襞內是腹壁下血管。
+泌尿與生殖|腎,尿,生殖,陰道,睪,中腎,性腺,子宮|E2 泌尿頁 5–9、12–15。輸尿管芽長成輸尿管、腎盂、大小腎盞、集尿管；後腎間質形成腎元到遠曲小管。|Sertoli 分泌 AMH 令旁中腎管退化，Leydig 分泌睪固酮維持中腎管。旁中腎管供輸卵管、子宮與陰道上部，泌尿生殖竇供陰道下部。|缺 AMH 但睪固酮作用正常，哪兩套可能共存？|中腎管衍生的男性內管道仍在，旁中腎管衍生的子宮等也可能保留。DHT 主要影響男性外生殖器與前列腺。
+消化與呼吸發育|腸,胰,肺,胃,肝,食道,氣管,呼吸,旋轉|E3 呼吸消化。呼吸上皮源自前腸內胚層，軟骨與平滑肌多源自周圍臟層中胚層。肺發育依序為假腺、管腔、囊狀、肺泡期。|腹側胰芽繞到後方，形成鉤突及胰頭下部。中腸以 SMA 為軸，從腹側看共逆時針旋轉 270°，生理性疝出約第 6 週、回納約第 10 週。|新生兒十二指腸被胰組織環繞，哪個步驟出錯？|腹側胰芽分支異常遷移可造成環狀胰。另區分卵黃管殘存的 Meckel 憩室，位置在迴腸對腸繫膜側。
+@histology|組織|Junqueira 15e・胃腺組織圖見 PDF 321、323–324
+上皮與連結|上皮,纖毛,絨毛,接合,連結,胞器,表皮,基底膜|微絨毛與靜纖毛用 actin，增加表面積或感受機械刺激。典型運動纖毛以 9+2 微管與 dynein 推動。呼吸道有運動纖毛，副睪見長靜纖毛。|緊密連結擋細胞間通道，黏著帶連 actin，橋粒連角蛋白中間絲，半橋粒用 integrin 抓基底膜，間隙連結讓離子通過。|心肌同步去極化需要哪種連結？|Gap junction。若問抗拉力，改找橋粒與黏著連結。先讀清楚題目要的是電或力。
+胃腸圖像辨認|胃,腸,肝,消化,腺,胰,黏膜,黏液|胃底腺深處嗜鹼性主細胞分泌 pepsinogen，大而嗜酸的壁細胞分泌酸與內在因子。小腸有絨毛，大腸直管腺多、杯狀細胞多，無典型絨毛。|看層次：十二指腸 Brunner 腺在黏膜下；迴腸 Peyer patches 可跨至黏膜下。胰臟有腺泡中心細胞，腮腺有紋狀管。|環狀皺襞與小腸絨毛差在哪一層？|環狀皺襞含黏膜和黏膜下層；絨毛只含黏膜，中央可見乳糜管。用 114-1 第 43、44 題練習。
+結締組織與骨|軟骨,骨,膠原,纖維,結締,肌,神經|I 型膠原多在肌腱與骨，II 型看透明軟骨，III 型構成網狀纖維，IV 型構成基板網。關節透明軟骨及纖維軟骨無典型軟骨膜。|成骨細胞來自間質，分泌類骨質；破骨細胞來自單核球系，多核具皺褶緣。軟骨內骨化先有軟骨模板，膜內骨化直接造骨。|椎間盤纖維環見成排軟骨細胞與粗膠原束？|纖維軟骨，I 型膠原豐富。不要因名稱有軟骨就只想 II 型。
+微血管與腎肺|血管,內皮,腎,肺,氣管,血液,淋巴,脾,胸腺|連續型微血管見肌肉及腦，有窗型見腎絲球與多數內分泌腺，竇狀見肝、骨髓、脾。腎絲球過濾還需基底膜與足細胞裂隙膜。|近曲小管刷狀緣使腔模糊，遠曲管較清楚。肺泡 I 型薄利擴散，II 型分泌表面張力素並可增殖修補。|為何細支氣管與支氣管容易分？|細支氣管壁缺軟骨與黏膜下腺；若壁上開始出現肺泡，已到呼吸性細支氣管。
+內分泌與生殖切片|甲狀腺,腎上腺,卵,睪,濾泡,生殖,子宮,前列腺,攝護腺,陰道,垂體|甲狀腺濾泡腔有膠質，旁濾泡 C 細胞分泌降鈣素。腎上腺皮質由外至內球、束、網，對應鹽、糖、性，髓質嗜鉻細胞做兒茶酚胺。|睪丸間質 Leydig 與管內 Sertoli 分開；Sertoli 的緊密連結構成血睪障壁。分泌期子宮內膜腺彎曲，增生期較直。|看到濾泡腔充滿粉紅膠質，儲存位置有何特色？|甲狀腺以細胞外膠質儲存碘化甲狀腺球蛋白。副甲狀腺沒有這種濾泡。
+@pharmacology|藥理|Katzung 15e・章號對照各卡，PDF 1216 可查四環黴素
+藥動與拮抗|半衰,劑量,清除,血中,濃度,代謝,受體,拮抗,臨床試驗|Ch 2–4。負荷量＝目標濃度×Vd/F，維持給藥速率＝目標濃度×CL/F。一級消除 t½＝0.693 Vd/CL，固定劑量約 4–5 個半衰期接近穩態。|可逆競爭拮抗使劑量反應曲線右移，最大效果可維持。效價看 EC50，效能看 Emax。部分致效劑遇到全致效劑可拉低反應。|Vd 固定、CL 減半且 F 不變，負荷量與維持速率？|同一目標下負荷量不變，維持速率減半，半衰期加倍。先分「裝到多少」與「每小時流失多少」。
+膽鹼系統|膽鹼,atropine,有機磷,毒蕈,副交感,neostigmine,pralidoxime,乙醯膽|Ch 6–8。M₂ 在心減速，M₃ 促腺體分泌、縮瞳、支氣管及逼尿肌收縮。神經肌接合處是 Nm，交感及副交感節前都作用於 Nn。|抑制 AChE 讓 M 與 N 都增加。有機磷題分開看：atropine 阻斷 M，可減少分泌；pralidoxime 在酵素老化前可使被磷酸化的 AChE 恢復功能。|為何分泌減少後仍可能有肌無力？|Atropine 不直接拮抗骨骼肌 Nm。另記 physostigmine 較易過血腦障壁，neostigmine 為四級銨。
+交感受體|交感,腎上腺素,α,β,epinephrine,propranolol,氣喘,支氣管,多巴胺|Ch 9–10、20。α₁ 用 Gq 收縮血管及瞳孔放射肌；α₂ 用 Gi 降低神經末梢釋放；β₁ 心與腎素、β₂ 支氣管及部分血管平滑肌放鬆，均走 Gs。|Phenylephrine 升壓可反射性心跳慢。阻斷 β₂ 可能引發支氣管收縮。Tamsulosin 偏 α₁A，前列腺用藥與白內障術中虹膜鬆弛可連起來。|為什麼 β₂ 致效可能讓血鉀下降？|促進鉀進入細胞，血中濃度下降。區分暫時重新分布與總體鉀流失。
+降壓、心衰與心絞痛|高血壓,心衰,心臟衰竭,血管,心絞痛,硝酸,血壓,pril,sartan,nitrate,neprilysin|Ch 11–13。ACEI 減少 Ang II 並減少 bradykinin 分解，連到乾咳。ARB 阻斷 AT₁。兩者都可降低醛固酮而使鉀高。Sacubitril 抑制 neprilysin，與 valsartan 配對。|硝酸鹽經 NO→cGMP，以靜脈擴張降前負荷為主；PDE5 抑制劑減少 cGMP 分解，合併有嚴重低血壓風險。DHP 類多偏血管，verapamil 偏心臟。|哪類鈣離子阻斷劑較容易使 AV 傳導變慢？|非 DHP 的 verapamil、diltiazem。看到踝水腫合併反射性心跳快，則多想血管擴張。
+心律與利尿劑|心律,心搏,心電,利尿,鉀,鈉,腎小管,thiazide,amiodarone,sotalol|Ch 14–15。心律藥 I 阻 Na、II 阻 β、III 延再極、IV 阻 Ca。Sotalol 兼 II、III，注意 QT；amiodarone 聯想肺、甲狀腺及肝。|Loop 阻 NKCC2，管腔正電減弱，尿鈣增；thiazide 阻 NCC，尿鈣減。兩者可低鉀鹼中毒。Amiloride 阻 ENaC，spironolactone 阻礦物皮質素受體，均保鉀。|低血鉀合併尿鈣減少，優先配哪個位置？|遠曲小管早段 NCC。若改成高血鉀、代謝性酸中毒，想集尿管保鉀路徑。
+中樞與麻醉|麻醉,癲癇,巴金森,憂鬱,多巴胺,鎮靜,精神,嗎啡,opioid,睡眠,鋰,焦慮,帕金森|Ch 22–31。BZD 增 GABA-A 開啟頻率，barbiturate 延長開啟時間。Phenytoin、carbamazepine 延長電壓鈉通道失活；ethosuximide 阻丘腦 T 型鈣。|Carbidopa 抑周邊 DOPA decarboxylase，entacapone 抑周邊 COMT。D₂ 拮抗在黑質紋狀體引起動作副作用，在結節漏斗促泌乳素上升。|吸入麻醉劑血氣分配係數低，與 MAC 低各表示什麼？|前者血中溶解度小，肺泡分壓上升快，誘導較快；後者代表效價較高。局麻藥另記阻電壓鈉通道。
+抗感染藥物|抗生素,抗菌,結核,抗病毒,青黴,細菌,抗黴,愛滋,抗微生物,HIV,感染,黴素,penicillin|Ch 43–49。β-lactam 結合 PBP 阻交聯，vancomycin 結合 D-Ala-D-Ala。30S 分 tetracycline 阻 tRNA 進 A 位與 aminoglycoside 造成誤讀；macrolide 作用 50S。|四環黴素與鈣結合，典型考牙齒骨骼；胺基糖苷考耳腎毒性。INH 聯想到 B6 與周邊神經，rifampin 誘導代謝，ethambutol 視神經，PZA 尿酸。|TMP 與 sulfonamide 為何能接力阻斷？|Sulfonamide 競爭 PABA 作用於 DHPS，TMP 抑制細菌 DHFR。兩個步驟同屬葉酸途徑。HIV 的整合酶抑制劑常見字尾 -gravir。
+抗癌與免疫藥|癌,腫瘤,化療,免疫,抗體,移植,platin,mab,骨髓,白血病|Ch 54–55。5-FU 的 FdUMP 抑制 thymidylate synthase；MTX 抑 DHFR；cytarabine 影響 DNA 合成。Vinca 阻微管聚合，taxane 穩定微管讓它難解聚。|Doxorubicin 心毒，bleomycin 肺纖維化，cisplatin 耳腎，cyclophosphamide 出血性膀胱炎。Mycophenolate 抑 IMPDH，tacrolimus 抑 calcineurin。|PD-1、PD-L1、CTLA-4 各舉一個抗體？|Nivolumab 抗 PD-1，atezolizumab 抗 PD-L1，ipilimumab 抗 CTLA-4。解除免疫抑制也可能造成免疫相關副作用。
+內分泌與骨代謝|糖尿,血糖,胰島素,甲狀腺,類固醇,皮質,骨質,荷爾蒙,雌激素,雄性,維生素D|Ch 38–42。Sulfonylurea 關 β 細胞 KATP 促分泌。Metformin 主要減肝糖輸出，SGLT2 抑制劑減近端回收。GLP-1 類促葡萄糖依賴性胰島素分泌。|Thionamide 抑 TPO，PTU 還抑周邊 T4 轉 T3。Finasteride 阻 5α 還原酶。Denosumab 結合 RANKL，抑破骨細胞形成。|讓尿糖增加與讓胰島素分泌增加，哪一種直接作用於腎？|SGLT2 抑制劑，字尾 -gliflozin。DPP-4 抑制劑 -gliptin 延長內生腸泌素作用。
+抗凝與止血|抗凝,凝血,血小板,血栓,warfarin,heparin,貧血,凝血因子|Ch 33–34。Heparin 經 antithrombin 間接抑制凝血因子，低分子量偏 Xa。Apixaban 直接阻 Xa，dabigatran 直接阻 IIa，warfarin 抑 VKOR。|Aspirin 不可逆抑 COX-1 降低 TXA₂，clopidogrel 阻 P2Y₁₂。Warfarin 影響 II、VII、IX、X 及 C、S 蛋白。|為何 warfarin 初期可能反而促凝？|Protein C 半衰期較短，天然抗凝先下降。辨別抗血小板、抗凝、分解既有纖維蛋白三層作用。
+@pathology|病理|依站內原題整理・參看下方 NCI、Merck 與 WebPath
+細胞傷害與發炎|壞死,凋亡,死亡,細胞傷,發炎,肉芽,梗塞,炎症,細胞內,溶小體|ATP 下降先讓 Na⁺/K⁺ 幫浦失效而腫脹。不可逆傷害重點是粒線體與膜嚴重損傷。凋亡常縮小、有凋亡小體、發炎輕；壞死膜破而引發炎症。|實質器官缺血多凝固性，腦梗塞與膿瘍常液化，結核典型乾酪性，胰脂酶外漏造成脂肪壞死與皂化。|肉芽腫與肉芽組織差在哪？|Granuloma 是上皮樣巨噬細胞聚集；granulation tissue 是傷口修復的新生血管與纖維母細胞。先看題幹是慢性免疫還是修復。
+腫瘤判讀與基因|癌,腫瘤,惡性,突變,抑癌,致癌,轉移,腺瘤|原位癌尚未穿越基底膜，侵犯後才進入侵襲癌。分級看分化與異型，分期看範圍、淋巴結與遠轉移。良惡性不能只靠大小。|RAS 傳生長訊號，RB 抓 E2F 限制 G1/S，p53 受損失去 DNA 損傷停周期及凋亡反應。APC 失活讓 β-catenin 累積；MMR 缺陷聯想 Lynch。|HPV 高風險型 E6、E7 各破壞哪個控制點？|E6 促 p53 降解，E7 抑 RB，放出 E2F。把病理的細胞周期與微生物的致癌病毒連起來。
+血液腫瘤與貧血|白血病,淋巴瘤,淋巴癌,骨髓,紅血球,貧血,凝血,血小板,淋巴結|先辨髓系與淋巴系。CML 是 t(9;22) BCR::ABL1，APL 是 t(15;17) PML::RARA，注意 DIC。濾泡型淋巴瘤 t(14;18) 使 BCL2 增，Burkitt 常 t(8;14) 使 MYC 增。|套細胞型 t(11;14) 看 cyclin D1，典型 Hodgkin 的 Reed–Sternberg 多 CD15、CD30。貧血先看 MCV 再看網狀紅血球反應。|小球性，ferritin 低、TIBC 高？若慢性發炎呢？|前者缺鐵。發炎時 hepcidin 高，鐵被留住，血清鐵低、TIBC 常低，ferritin 可正常或高。
+腎炎與蛋白尿|腎,尿,絲球,基底膜,腎病|腎炎型看變形紅血球、紅血球圓柱、血壓與 GFR；腎病型看大量蛋白尿、低白蛋白、水腫。兩者可重疊。先看尿沉渣再看 IF、EM。|IgA 腎病常與上呼吸道感染同步，沉積在系膜。感染後腎炎典型低 C3、上皮下駝峰。抗 GBM 為線狀，ANCA 相關常少免疫沉積。|兒童大量蛋白尿，光鏡幾乎正常，電鏡要找什麼？|微小變化病找足突廣泛融合。膜性腎病看上皮下沉積與釘突；FSGS 看部分腎絲球的部分節段硬化。
+心肺與血管|心,肺,血管,動脈,靜脈,栓塞,呼吸,胸膜|心肌梗塞早期凝固性壞死與嗜中性球，數日後巨噬細胞清除，組織較脆弱，再形成肉芽組織與疤痕。血栓先找內皮傷、異常血流、高凝。|肺腺癌多周邊、腺體或黏液；鱗癌常中央、角化珠、PTHrP；小細胞癌神經內分泌，易有 ADH 或 ACTH 異位分泌。|中央肺腫塊合併低血鈉，與高血鈣如何分？|前者考慮小細胞癌相關 SIADH，後者多聯想鱗癌 PTHrP。影像位置只是線索，還要看病理。
+消化與婦科病理|腸,胃,食道,肝,膽,胰,乳,子宮,卵巢,甲狀腺|Barrett 是遠端食道腸型化生，連到腺癌。Crohn 常跳躍、穿壁、瘻管；潰瘍性結腸炎由直腸連續向近端，偏黏膜，長期廣泛病變增加癌風險。|乳房小葉癌 E-cadherin 缺失、單列排列；導管原位癌尚保有周邊肌上皮層。甲狀腺乳突癌看透明核、核溝，濾泡癌判斷要看包膜或血管侵犯。|為何單靠細針抽吸難區分濾泡腺瘤與癌？|無法完整判斷包膜或血管侵犯。題目若給砂粒體與典型核特徵，轉向乳突癌。
+@public-health|公衛|依站內原題整理・CDC 流行病學與篩檢資料見下方。政策與法規題請核對應試年度。
+研究設計與 RR、OR|研究,病例,世代,勝算,相對危險,對照,橫斷,風險比,危險比,隊列|先問怎麼選人。按暴露分組追蹤發病 → 世代，可算風險比。先抽病例與對照再回看暴露 → 病例對照，通常算 OR。一次量現況 → 橫斷面看盛行。|以暴露為列、有病在左。暴露組 20 病 80 未病，未暴露 10 病 90 未病。RR＝0.20/0.10＝2，OR＝20×90/(80×10)＝2.25，風險差 10 個百分點。|若兩列其實是按疾病狀態挑人，為何不能直接用樣本推風險？|病例數由抽樣決定，分母不是原族群風險人口。交叉乘積比仍可計算。罕見疾病且合適抽樣下 OR 可近似 RR。
+篩檢分母與預測值|篩檢,敏感,特異,陽性,陰性,預測值,偽陽,偽陰,盛行,篩查|敏感度＝TP/(TP+FN)，特異度＝TN/(TN+FP)。PPV 問陽性者真的有病，NPV 問陰性者真的無病。先圈出題目已知的群體。|1000 人盛行率 10%，敏感度 90%，特異度 80%。100 病人中 90 真陽，900 無病中 180 偽陽。所以 PPV＝90/270＝33.3%，NPV＝720/730。|敏感度與特異度固定，盛行率降到 1%，PPV 呢？|9 真陽、198 偽陽，PPV 只剩約 4.35%。降低陽性門檻通常增加敏感度、降低特異度。存活期延長也可能只是提早診斷。
+偏差與干擾|偏差,偏誤,干擾,混雜,配對,效應修飾,交互作用,bias,因果|病例較努力回想過去暴露是回憶偏差，屬資訊偏差；失訪同時與暴露及結果相關可造成選擇偏差。增加樣本量主要降低隨機誤差。|干擾因子與暴露、結果相關且不在因果路徑上。分層後各層效應相近但異於粗值，考慮干擾；不同層效果真的不同，考慮效應修飾。|兩年齡層 RR 分別 1.1 和 1.1，合併粗 RR 2.4？|優先檢查年齡干擾。若分層是 0.8 與 3.0，應看不確定性與交互作用，不能只報一個平均。
+統計與疾病負擔|統計,檢定,信賴,標準差,發生率,死亡率,罹患,人年,發生密度,盛行率,致死率,平均值|新病例除以期初有風險者為累積發生風險，除以觀察人時為發生密度。盛行看所有現有病例。穩態且罕見時盛行約為發生率乘病程。|同一人前後連續值差近似常態用配對 t；獨立類別頻數可用卡方，稀疏表考慮 Fisher。α 是型一錯誤，power＝1−β。|RR 1.4，95% CI 0.9–2.2，雙尾 5% 顯著嗎？|區間含 1，未達顯著，不能推論完全沒效。差值的虛無值才是 0。病死率分母是患者，死因別死亡率分母是人口。
+環職與預防|職業,暴露,空氣,污染,噪音,危害,環境,食品,預防,疫苗,衛生,健康促進,健康保險,醫療|危害辨識→劑量反應→暴露評估→風險特徵描述。能致癌是危害，實際接觸途徑、頻率與時間才決定暴露。控制順序優先消除或替代，再工程、行政、個人防護。|石綿看胸膜病變與間皮瘤，矽塵看上肺纖維化與結核風險，苯看骨髓毒性，噪音典型 4 kHz 凹陷。初段預防防發病、次段早發現、三段減失能。|疫苗、無症狀篩檢、中風復健各是哪一段？|依序一、二、三。另分醫療經濟：高風險者較願投保是逆選擇，投保後行為改變是道德風險。
+@microbiology|微生物|Murray 9e（PDF 81 皮膚免疫）・站內微生物 15 章
+球菌與宿主|球菌,肺炎,葡萄,鏈球,腦膜,膿,敗血,Staphyl,Strepto|革蘭陽性球菌先分葡萄球菌群與鏈球菌群。金黃色葡萄球菌聯想膿瘍與 Protein A 結合 IgG 的 Fc；A 群鏈球菌聯想 M 蛋白、咽炎或皮膚感染。|風濕熱典型接咽炎，感染後腎絲球腎炎可接咽或皮膚。莢膜使吞噬困難，脾功能不良考肺炎鏈球菌等有莢膜菌。|新生兒敗血與腦膜炎，鏈球菌選哪群？|B 群 S. agalactiae。反覆 Neisseria 感染則轉到免疫的末端補體缺陷。
+腸道與毒素線索|腸,腹瀉,毒素,桿菌,食物,霍亂,痢疾,志賀,胃|讀題先分水瀉、發炎性血便、抗生素後腹瀉。霍亂與 ETEC 的 LT 使 cAMP 上升，ETEC 的 ST 使 cGMP 上升。腸黏膜水分分泌增加可很劇烈。|血便接溶血性貧血、血小板低與腎損傷，連到產志賀毒素大腸桿菌。抗生素使用後偽膜性腸炎聯想 C. difficile。|HUS 與單純脫水性腎前損傷怎麼分？|找微血管病性溶血、碎裂紅血球與血小板下降，不能只用肌酸酐上升判斷。
+細菌結構與慢性感染|細胞壁,分枝,結核,革蘭,細菌,螺旋,披衣,黴漿,抗酸|陽性菌肽聚糖厚、有磷壁酸；陰性菌另有外膜，LPS 的 lipid A 參與全身發炎。Mycoplasma 缺細胞壁，沒有 β-lactam 的典型標的。|分枝桿菌富 mycolic acid，結核控制倚賴 Th1 與巨噬細胞。梅毒分無痛硬下疳、全身含掌蹠皮疹與晚期表現。|肉芽腫控制與哪個細胞激素軸相關？|IL-12 促 Th1，IFN-γ 活化巨噬細胞，TNF 參與維持肉芽腫。與免疫卡一起讀。
+病毒分類與肝炎|病毒,肝炎,流感,麻疹,HIV,HBV,HCV,皰疹|先比遺傳物質、套膜、分節與潛伏。流感 A 分節，抗原漂移是逐步變異，抗原轉移常涉及分節重配。HSV 潛伏感覺神經節，EBV 主要潛伏 B 細胞。|HBsAg 指目前感染，anti-HBs 指免疫，anti-HBc 反映自然感染接觸。只打疫苗通常只有 anti-HBs。空窗期要想到 IgM anti-HBc。|HBsAg 陰性、anti-HBs 和 total anti-HBc 陽性？|典型為過去自然感染後恢復。HCV 抗體代表曾接觸，要分清是否有現行感染還需看病毒 RNA。
+真菌與免疫缺口|真菌,黴菌,念珠,酵母,麴,隱球,皮癬,肺囊,Candida,fung,asperg|看宿主加組織外觀。Candida 可見芽生與假菌絲，Cryptococcus 具莢膜、與細胞免疫低下腦膜炎相關。Pneumocystis 連到乾咳、低氧、瀰漫病灶。|Aspergillus 典型較細有隔銳角分枝，毛黴目較寬、少隔、近直角分枝。糖尿病酮酸中毒搭配鼻眼病變是後者的線索。|嗜中性球長期很低，肺病灶見有隔銳角分枝？|優先聯想侵襲性麴菌。僅憑一個角度不夠，須合併宿主與其他特徵。
+@immunology|免疫|Abbas 10e 第 12 章（PDF 753）・站內免疫 18 章
+抗原呈現與活化|MHC,主要組織,呈現,抗原,樹突,CD8,CD4,共刺激|胞質蛋白經蛋白酶體、TAP 進內質網，MHC I 呈現給 CD8。外來蛋白在囊泡分解，MHC II 的 CLIP 由 HLA-DM 協助置換，再交給 CD4。|樹突細胞能交叉呈現外來抗原給 CD8。初始 T 細胞還需要 CD28 接 B7 提供共刺激；CTLA-4 與 PD-1 則是抑制訊號。|感染局限在非樹突細胞，怎麼先活化初始 CD8？|樹突細胞攝取抗原後交叉呈現。題目要分負責啟動的 APC 與之後被殺的標的細胞。
+T 細胞分工|T細胞,T淋巴,白介,介白,IL-,細胞激素,調節,Th1,Th2,Th17,干擾素|Th1 的 IFN-γ 強化巨噬細胞抗胞內微生物；Th2 的 IL-4 幫助 IgE 轉換、IL-5 支援嗜酸性球、IL-13 促黏液。|Th17 的 IL-17 招募嗜中性球，IL-22 維護屏障；Treg 看 FOXP3、CD25、IL-10；Tfh 以 CD40L 與 IL-21 幫 B 細胞。|反覆皮膚黏膜 Candida，題目要選輔助 T 細胞路徑？|優先想 Th17/IL-17。若問寄生蠕蟲和嗜酸性球，改選 Th2/IL-5。
+抗體與生發中心|抗體,B細胞,B淋巴,免疫球蛋白,親和,Ig,生發中心|V(D)J 重組靠 RAG 建抗原辨識區。活化後 AID 參與體細胞高突變及類別轉換，前者配合選擇提高親和力，後者更換重鏈恆定區。|IgM 初期與補體，IgG 過胎盤並調理，分泌型 IgA 黏膜，IgE 肥大細胞。CD40L 缺陷令 T 依賴類別轉換困難，IgM 可正常或升高。|同一株抗體 IgM 轉 IgG 後，單靠類別轉換會改變辨識標的嗎？|不會，改變的是效應功能。若問結合更緊，重點是可變區突變再選擇。
+補體與先天免疫|補體,先天,吞噬,巨噬,NK,自然殺,Toll,發炎,免疫缺陷|經典與凝集素途徑 C3 轉化酶為 C4b2a，替代途徑為 C3bBb。三路匯集 C3，C3b 標記吞噬，C5a 招募發炎細胞，C5b–9 形成膜攻擊複合體。|NK 抑制受體看自身 MHC I，缺少抑制訊號時較易殺傷；CD16 可辨認 IgG 的 Fc 進行 ADCC。|反覆腦膜炎雙球菌感染，C3 或 C5–9？|典型末端 C5–9。C3 缺陷影響廣泛調理吞噬。若是無蕁麻疹反覆水腫，另想 C1 抑制蛋白和 bradykinin。
+過敏、自體免疫與移植|過敏,排斥,移植,自體免疫,耐受,免疫複合,腫瘤,免疫反應|I 型 IgE 立即去顆粒；II 型抗體指向固定抗原或受體；III 型可溶性免疫複合沉積；IV 型由 T 細胞主導延遲反應。|超急性排斥靠預存抗體，急性可為 T 或抗體，慢性看血管狹窄與纖維化。GVHD 是移植物免疫細胞攻擊宿主。|Graves 與接觸性皮膚炎分別第幾型？|刺激 TSH 受體仍是 II 型，接觸性皮膚炎是 IV 型。辨別 II/III 先看標的原本固定或複合體後來沉積。
+@parasitology|寄生蟲|F 寄生蟲 PDF 60–68・蟲蟲大表頁 1–5・CDC DPDx
+吃進哪一型|絛蟲,囊蟲,囊尾,魚,豬,幼蟲,包生|大表 2、F 頁 27、65。豬肉絛蟲的囊尾幼蟲在肉裡，吃到後小腸成蟲，人當終宿主。吞蟲卵後幼蟲穿腸到組織，人變中間宿主，可有神經囊尾幼蟲症。|廣節裂頭絛蟲聯想魚肉、B12 缺乏與巨球性貧血。包生絛蟲人誤食卵，肝肺見囊。避免只憑「吃肉」決定蟲種。|不吃豬肉的人能得神經囊尾幼蟲症嗎？|可以，重點是糞口途徑吞到豬肉絛蟲卵。把組織病和腸道成蟲分成兩條線。
+線蟲與移行|線蟲,蛔蟲,鉤蟲,蟯蟲,鞭蟲,絲蟲,移行,眼睛,皮膚|大表 1、F 頁 64–66。蛔蟲吃卵，鉤蟲與糞小桿線蟲典型為絲狀幼蟲穿皮，三者均可經肺。鉤蟲慢性失血易缺鐵，糞小桿可自體感染。|蟯蟲夜間肛周癢，鞭蟲重症直腸脫垂，犬貓蛔蟲可內臟或眼移行。螺類與嗜酸性腦膜炎連廣東住血線蟲。|免疫抑制後原有感染突然大量增加，哪條生活史最有解釋力？|糞小桿線蟲可在同一宿主內反覆自體感染。看到皮膚蛇行再分移行速度及暴露。
+吸蟲與水域|吸蟲,血吸,水生,蟹,淡水|大表 2、F 頁 33–41。中華肝吸蟲連淡水魚與膽道，肺吸蟲連淡水蟹蝦與咳血，牛羊肝吸蟲與薑片蟲連水生植物。|血吸蟲例外是雌雄異體、尾蚴穿皮，卵引發肉芽腫。埃及型看尿路與末端棘，曼森型側棘，日本型小側突。|同樣接觸淡水，涉水與吃魚要怎麼分？|涉水先看穿皮感染，吃魚看囊蚴與病灶位置。血吸蟲問致病主角時要分清卵與成蟲。
+血液原蟲與病媒|瘧,利什曼,錐蟲,病媒,蚊,蠅,蟎,蚤,蝨,蜱,節肢,黑熱|大表 3–5、F 頁 61、63、68。瘧原蟲在蚊有性生殖，蚊是終宿主。紅血球破裂連週期發燒，間日與卵形瘧留肝休眠體。|白蛉與利什曼，內臟型看肝脾大、巨噬細胞內無鞭毛體。采采蠅傳非洲錐蟲，錐鼻蟲糞便污染連美洲錐蟲與心肌、巨食道。|恙蟲病、河盲症、萊姆病各配誰？|恙蟎幼蟲、蚋、硬蜱。記病媒時把疾病、傳入途徑和侵害器官綁在一起。
+腸道與組織原蟲|阿米巴,弓蟲,孢子,梨形,鞭毛,滴蟲,腹瀉,污染|大表 3–4、F 頁 60–63。痢疾阿米巴可侵入大腸與肝；Giardia 黏附小腸，聯想吸收不良與脂肪便；隱孢子蟲在免疫低下可致持續水瀉。|弓蟲以貓科為終宿主，感染可經肉中組織囊體、成熟卵囊或胎盤。陰道滴蟲只有營養體，別套腸道鞭毛蟲的囊體。|新鮮糞便排出後，隱孢子蟲與環孢子蟲有何差別？|隱孢子蟲排出時已可感染，環孢子蟲卵囊還需在環境中成熟。
+`.trim()
+const courses={}, cards=[], root=document.getElementById('root');
+let sub;
+for(const l of notes.split('\n')){
+ const [title,words,a,b,q,r]=l.split('|');
+ if(title.startsWith('@')){sub=title.slice(1);courses[sub]={name:words,source:a};continue}
+ cards.push({id:cards.length,sub,title,words,a,b,q,r,pattern:new RegExp(words.split(',').join('|'),'i')})
+}
+const order=['SSSSASASAAA','ASSSSSSSAA','SSSSSSA','SSSAA','SSAAA','SSSSSASASA','SSSSAA','SSSAA','SSSAA','SSSSA','SSSAA'];
+Object.keys(courses).forEach((s,i)=>cards.filter(c=>c.sub===s).forEach((c,j)=>c.priority=order[i][j]==='S'?'先讀':'接著讀'));
+const names=s=>courses[s].name, list=Object.keys(courses), trio=['anatomy','embryology','histology'];
+const plan=[
+[9,'生理｜用數字檢查機轉','心血管、呼吸 3h，腎臟、酸鹼 2h，神經與內分泌 1h，做題訂正 3h','physiology',80],
+[9,'生化｜從禁食串起代謝','糖脂、尿素 3h，核酸與實驗 2h，輔酶 1h，做題訂正 3h','biochemistry',80],
+[4,'藥理 I｜自律神經、心血管、腎','讀前五張卡 2h，按受體、位置與副作用訂正 2h','pharmacology',40],
+[4,'藥理 II｜中樞、抗感染、抗癌','讀後五張卡 2h，練作用點與毒性配對 2h','pharmacology',40],
+[4,'病理｜從切片線索到疾病','細胞傷害、腫瘤與血液 2h，做題訂正 2h','pathology',40],
+[4,'微生物＋寄生蟲｜從暴露找病原','微生物與寄生蟲各 2h，含做題。各用一句話區分最像的兩個選項','microbiology parasitology',40],
+[4,'免疫＋公衛｜分清角色與分母','免疫 2h，公衛 2h，含做題。閉書畫一次 2×2 表','immunology public-health',40],
+[9,'115-1｜第一次全真練習','醫學一、二各 120 分鐘，訂正 4h，重做不確定題 1h','',0,'1'],
+[9,'解剖・組織・胚胎｜一起定位','頭頸神經 2h，四肢 1h，胸腹骨盆 1h，胚胎與組織各 1h，做題訂正 3h',trio.join(' '),80],
+[4,'系統病理＋藥理','心肺、腎、消化與腫瘤 90 分，藥物 60 分，做題訂正 90 分','pathology pharmacology',40],
+[4,'115-2｜醫學一','限時 120 分鐘，訂正 120 分鐘。把失分分成定位、機轉、計算三類','',0,'2-1'],
+[4,'115-2｜醫學二','限時 120 分鐘，訂正 120 分鐘。對照醫學一，選出三個待補科目','',0,'2-2'],
+[4,'補弱＋公衛','錯題本找三個失分最多的科目，各 1h。公衛算例與偏差再 1h，含錯題重練','public-health',0],
+[9,'考前回想｜只看標記與錯題','08:00 藥理 90 分、09:40 生化、10:50 生理各 1h。13:00 微寄、14:10 免病、15:20 解組胚、16:30 公衛各 1h。19:00 重做錯題 90 分，20:30 收書並確認證件與考場','',0]
+];
+const key='step1-jan16-v1', $=id=>document.getElementById(id);
+let state={days:{},read:{},miss:{},seen:{},logs:[],run:null,pins:{}},bank=[],byId={},ready=false,failed=false,timer,viewAt,returnTo='';
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('warning').textContent='瀏覽器無法保存，請先記下進度，換頁前勿重新整理。'}}
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+const btn=(label,act,arg='',cl='')=>'<button class="'+cl+'" data-act="'+act+'" data-v="'+arg+'">'+label+'</button>';
+const go=(label,to,cl='')=>'<a class="'+cl+'" href="#'+to+'">'+label+'</a>';
+const section=(h,right='')=>'<div class="row head"><h2>'+h+'</h2>'+right+'</div>';
+const progress=(a,b)=>'<div class="progress"><div style="width:'+100*a/b+'%"></div></div>';
+const label=q=>q.year+'-'+q.session+' 醫學'+(q.paper===1?'一':'二')+' 第 '+q.number+' 題';
+const percent=(n,d)=>Math.round(100*n/d)+'%';
+const topics=s=>cards.filter(c=>c.sub===s);
+const passed=s=>topics(s).filter(c=>state.read[c.id]).length;
+const nWrong=()=>Object.keys(state.miss).length;
+const url=()=>location.hash.slice(1)||'plan';
+const available=()=>ready?'':failed?'題庫載入失敗，請重新整理。筆記可繼續閱讀。':'載入近五年題庫中…';
+const runBtn=()=>state.run?'<div class="bar row"><span>進行中 · '+state.run.name+'（已答 '+Object.values(state.run.ans).filter(Boolean).length+'/'+state.run.ids.length+'）</span>'+go('繼續作答','run','btn primary')+'</div>':'';
+function home(){
+ const hours=plan.reduce((s,d,i)=>s+(state.days[i]?d[0]:0),0),next=plan.findIndex((d,i)=>!state.days[i]);
+ return '<div class="hero"><div><div class="tag">醫師一階　 /　 2027.01.16</div><h1>考前 81 小時</h1><p>已完成 '+hours+' 小時排程　·　掌握 '+Object.keys(state.read).length+' / '+cards.length+' 張　·　待重練 '+nWrong()+' 題</p><div class="actions">'+(next<0?go('回顧錯題','review','btn'):'<a class="btn" href="#day/'+next+'">到下一個進度　1/'+(next+2)+' ↓</a>')+go('瀏覽全部考點','learn')+'</div></div><div class="ring" style="--p:'+percent(hours,81)+'"><div><strong>'+hours+'</strong><small>／ 81 小時</small></div></div></div>'+runBtn()+
+ '<div class="grid head"><div class="panel"><span class="tag">01.01　｜　起點測驗 · 另計</span><h2>先測醫學一、二各 25 題</h2><p class="muted">從 114-2 各科分層抽題，建議 60 分鐘。猜對也按「不確定」，交卷後一起複習。</p><div class="actions">'+btn('開始 50 題','diag','','primary')+go('看歷次成績','review')+'</div></div>'+
+ '<div class="panel"><span class="tag">實習日　｜　時間不足時</span><h2>先做 10 題，再補一個弱點</h2><p class="muted">兩卷各 5 題。練習只用 111～114 年，115 年留給模考。做完回錯題本，口述錯因後再重做。</p><div class="actions">'+btn('混合快寫','mix')+go('重練 '+nWrong()+' 題','review')+'</div></div></div>'+
+ section('1/2 – 1/15　讀書表','<small>週末及 1/15 各 9h，其餘 4h</small>')+
+ plan.map(([h,t,m,subs,n,exam],i)=>'<div id="d'+i+'" class="day '+(state.days[i]?'done':next===i?'now':'')+'"><div class="date">1/'+(i+2)+'<br><small>'+('六日一二三四五'[i%7])+' · '+h+' 小時</small></div><div><h3>'+t+'</h3><p class="muted">'+m+'</p>'+(subs?subs.split(' ').map(s=>go(names(s),'learn/'+s)).join(''):'')+(n?btn('每組 10 題 · 共 '+n+' 題','day',i,'compact'):exam?go('前往模考 →','exam/'+exam):go('進錯題本 →','review')+go('看標記卡','learn/pin'))+'</div>'+btn(state.days[i]?'✓ 已完成':'標記完成','done',i,state.days[i]?'soft':'')+'</div>').join('')+'<p class="muted">時數是勾選完成的排程，不是計時紀錄。題量是上限，時間不夠先訂正。1/16 依考試通知書到場。</p>'
+}
+const clusters=[['解剖・組織・胚胎',trio],['醫學一｜機轉與代謝',['physiology','biochemistry']],['醫學二',['pharmacology','pathology','microbiology','immunology','parasitology','public-health']]];
+function menu(s){return '<div class="strip">'+[['','全科'],...clusters.flatMap(g=>g[1]).map(x=>[x,names(x)]),['pin','★ 標記']].map(([x,n])=>go(n,'learn'+(x?'/'+x:''),s===x?'active':'')).join('')+'</div>'}
+function learn(s=''){
+ let header='<div class="tag">先閉書回答，再用原題檢查</div><h1>考點與自測</h1>'+menu(s)+'<input type="search" class="search" id="search" placeholder="搜尋全科，例如 交感、卵圓孔、RR、GFR" aria-label="搜尋全部考點"><div id="results"></div>';
+ if(!s)return header+clusters.map(([g,ids])=>section(g)+'<div class="grid">'+ids.map(z=>'<div class="panel"><div class="row"><h2>'+go(names(z)+' →','learn/'+z)+'</h2><small>'+(ready?bank.filter(q=>q.subject===z).length+' 題 · ':'')+passed(z)+'/'+topics(z).length+' 張</small></div>'+progress(passed(z),topics(z).length)+'<p class="muted">'+topics(z).map(c=>c.title).join('、')+'</p><div class="actions">'+btn('練 5 題','subject',z,'soft')+go('讀考點','learn/'+z)+'</div></div>').join('')+'</div>').join('');
+ const isPin=s==='pin',items=isPin?cards.filter(c=>state.pins[c.id]):topics(s);
+ return header+section(isPin?'留到最後再看的卡片':names(s)+' · '+passed(s)+' / '+items.length,isPin?'':btn('練 10 題','subject10',s,'soft'))+
+ (isPin?'':'<div class="muted">'+courses[s].source+'</div>')+
+ '<p class="muted">時間少先看「先讀」卡，再依錯題補其他卡。命中數含題幹與選項，可重疊，僅供找題。'+go('統計說明','refs')+'</p><div class="actions">'+btn('全部展開','expand')+btn('收合','collapse')+(!isPin&&![ 'public-health','pathology','parasitology','pharmacology'].includes(s)?'<a href="./#/subject/'+(trio.includes(s)?'anatomy':s)+'">站內詳細教材 ↗</a>':'')+'</div><br>'+
+ (items.map(c=>card(c)).join('')||'<p>打開任一卡片按「☆ 考前再看」即可加入。</p>')
+}
+function card(c,open=false){
+ let id=c.id;
+ return '<details class="card" id="c'+id+'" '+(open?'open':'')+'><summary><span id="mark'+id+'">'+(state.read[id]?'✓ ':'')+'</span>'+c.title+'<small>'+c.priority+' · '+names(c.sub)+'　·　<span data-count="'+id+'">'+counts(c)+'</span></small></summary><p>'+c.a+'</p><p>'+c.b+'</p><details class="recall"><summary>想一想　'+c.q+'</summary><p>'+c.r+'</p></details><div class="actions">'+btn(state.read[id]?'✓ 已掌握':'標記掌握','read',id,'soft')+btn(state.pins[id]?'★ 已標記':'☆ 考前再看','pin',id)+btn('練相關題','topic',id,'primary')+'</div><details class="source"><summary>關鍵字與練習題號</summary>'+c.words+'<div class="actions" data-links="'+id+'">'+links(c)+'</div></details></details>'
+}
+function counts(c){return ready?'10 場中 '+c.sessions+' 場命中 '+c.all+' 題，練習池 '+c.pool.length+' 題':available()}
+function links(c){return ready?c.pool.map(q=>btn(q.year+'-'+q.session+' #'+q.number,'one',q.id,'compact')).join(''):available()}
+function exams(focus){
+ return '<div class="tag">115 年 · 兩場四卷</div><h1>限時模考</h1><p>每卷 100 題，交卷前不顯示解答。開始後持續倒數 120 分鐘，離開或關閉頁面也計時，逾時回到作答畫面會自動交卷。</p>'+runBtn()+[1,2].map(s=>section('115 年第'+(s===1?'一':'二')+'次')+'<div class="grid">'+[1,2].map(p=>{
+ let v=s+'-'+p,prev=state.logs.find(l=>l.mock===v);
+ return '<div class="panel"><div class="tag">'+(s===1?'1/9':p===1?'1/12':'1/13')+' · 100 題</div><h2>醫學'+(p===1?'一':'二')+'</h2><p>'+(prev?'最近成績 '+prev.score+' / 100':'尚無交卷紀錄')+'</p><div class="actions">'+btn('開始 120 分鐘','mock',v,(focus===v||focus===String(s))?'primary':'')+(prev?go('回看','result/'+prev.time):'')+'</div></div>'
+ }).join('')+'</div>'+pair(s)).join('')+'<p class="muted">同場兩卷用最近一次交卷成績合計，重考的成績可能有記憶效應。</p>'
+}
+function pair(s){let pair=[1,2].map(p=>state.logs.find(l=>l.mock===s+'-'+p));if(pair.some(x=>!x))return '';let sum=pair[0].score+pair[1].score;return '<div class="bar">115-'+s+'　合計 '+sum+' / 200，平均 '+sum/2+'。'+(sum<130?'距 130 題練習目標還差 '+(130-sum)+' 題。':'已達 130 題練習目標。')+'</div>'}
+function review(){
+ return '<div class="tag">答錯、沒答與不確定的題目</div><h1>待重練 '+nWrong()+' 題</h1><p>交卷時會自動加入。重做答對且未標不確定，就會移出。練習優先抽沒做過的題目。</p>'+runBtn()+'<div class="actions">'+(nWrong()?btn('重練最多 20 題','retry','','primary'):'')+go('★ 標記卡片','learn/pin','btn')+'</div>'+section('各科表現','<small>以每題最近一次作答為準</small>')+stats(Object.keys(state.seen),id=>state.seen[id],id=>state.miss[id],true)+section('交卷紀錄')+(state.logs.map(l=>'<div class="row reviewline"><div>'+go(l.name,'result/'+l.time)+'<br><small>'+new Date(l.time).toLocaleString('zh-TW')+'</small></div><b>'+l.score+' / '+l.ids.length+'</b></div>').join('')||'還沒有紀錄。') 
+}
+function stats(ids,ok,miss,retry=false){
+ if(!ready)return available();
+ return list.map(s=>{let a=ids.filter(id=>byId[id]?.subject===s);return [s,a.length,a.filter(ok).length,a.filter(miss).length]}).filter(z=>z[1]).sort((a,b)=>b[3]-a[3]).map(([s,n,k,m])=>'<div class="reviewline row"><div>'+go(names(s),'learn/'+s)+'　'+k+'/'+n+' 正確 <span class="muted">· 待練 '+m+'</span></div>'+(retry&&m?btn('重練','retry',s,'compact'):'')+'</div>').join('')||'完成一輪後顯示。'
+}
+
+function draw(pool,n){return QuizCore.draw(pool,pool.length).sort((a,b)=>Number(a.id in state.seen)-Number(b.id in state.seen)).slice(0,n)}
+function pool(s){return bank.filter(q=>q.year<115&&q.subject===s)}
+function start(name,qs,mock='',day=''){
+ if(state.run?.end&&Date.now()>=state.run.end){finish(true);return}if(!qs.length){alert('目前沒有可練的題目');return}
+ if(state.run&&!confirm('另開一回會放棄尚未交卷的作答，仍要開始嗎？'))return;
+ if(mock&&!confirm('開始 '+name+'？120 分鐘持續計時。'))return;
+ state.run={name,ids:qs.map(q=>q.id),mock,day,ans:{},flag:{},pos:0,end:mock?Date.now()+7200000:0,back:url()};
+ save();jump('run')
+}
+function dayPractice(i){if(state.run?.day===String(i)){jump('run');return}
+ const [h,t,m,subs,n]=plan[i],ss=subs.split(' '),d=String(i);
+ state.sets??={};
+ let a=state.sets[d];
+ if(!a||!a.length){
+ let weights=ss.length===3?[50,15,15]:ss.map(()=>n/ss.length);
+ let qs=ss.flatMap((s,j)=>{
+ let subset=pool(s);
+ if(i===2||i===3){
+ const c=topics(s).slice(i===2?0:5,i===2?5:10),relevant=subset.filter(q=>c.some(k=>k.pool.includes(q)));
+ subset=relevant.length>=weights[j]?relevant:relevant.concat(subset.filter(q=>!relevant.includes(q)).slice(0,weights[j]-relevant.length));
+ }
+ return draw(subset,weights[j])});
+ a=QuizCore.draw(qs,n).map(q=>q.id);state.sets[d]=a
+ }
+ start('1/'+(i+2)+' 分組練習 '+(1+(n-a.length)/10)+' / '+n/10,a.slice(0,10).map(id=>byId[id]),'',d)
+}
+function jump(hash){if(url()===hash)route();else location.hash=hash}
+function ok(l,id){return QuizCore.grade(byId[id],[...(l.ans[id]||'')])}
+function miss(l,id){return !ok(l,id)||l.flag[id]}
+function finish(auto=false){
+ let l=state.run;if(!l)return;
+ let blank=l.ids.filter(id=>!l.ans[id]).length;
+ if(!auto&&!confirm((blank?'還有 '+blank+' 題未答。':'已全部作答。')+'確定交卷？'))return;
+ l.time=Date.now();l.score=l.ids.filter(id=>ok(l,id)).length;
+ for(let id of l.ids){state.seen[id]=ok(l,id);if(miss(l,id))state.miss[id]=true;else delete state.miss[id]}
+ if(l.day!=='')state.sets[l.day]=state.sets[l.day].slice(l.ids.length);
+ state.logs.unshift(l);state.run=null;save();jump('result/'+l.time)
+}
+function result(l){
+ const m=l.ids.filter(id=>miss(l,id)),p=l.ids.filter(id=>byId[id].paper===1);
+ let next=l.day!==''?state.sets?.[l.day]?.length:0;
+ return '<div class="tag">'+l.name+'</div><h1>答對 '+l.score+' / '+l.ids.length+'　'+percent(l.score,l.ids.length)+'</h1><p>答錯或未得分 '+(l.ids.length-l.score)+' 題，猜對或不確定且得分 '+m.filter(id=>ok(l,id)).length+' 題。</p>'+
+ (p.length&&p.length<l.ids.length?'<p>醫學一 '+p.filter(id=>ok(l,id)).length+' / '+p.length+'　醫學二 '+(l.score-p.filter(id=>ok(l,id)).length)+' / '+(l.ids.length-p.length)+'</p>':'')+
+ (l.mock?pair(l.mock[0]):'')+'<div class="actions">'+(m.length?go('檢討錯題與標記','check/'+l.time+'/'+l.ids.indexOf(m[0]),'btn primary'):'')+go('逐題檢討','check/'+l.time+'/0','btn')+(next?btn('下一組 · 尚有 '+next+' 題','day',l.day,'soft'):'')+go('回原頁',l.back)+'</div>'+section('依待補題數排序')+stats(l.ids,id=>ok(l,id),id=>miss(l,id))+section('點題號查看詳解','<small>橘底未得分 · 黃線不確定</small>')+sheet(l,-1,true)
+}
+function sheet(l,pos,reviewing){
+ return '<div class="sheet">'+l.ids.map((id,i)=>btn(i+1,reviewing?'check':'pos',i,(i===pos?'here ':'')+(reviewing&&!ok(l,id)?'err ':l.ans[id]?'soft ':'')+(l.flag[id]?'flag':''))).join('')+'</div>'
+}
+function showQ(l,i,check=false){
+ if(!l||!l.ids[i]){jump('review');return}
+ const id=l.ids[i],q=byId[id],a=l.ans[id]||'',n=l.ids.length;
+ clearInterval(timer);const gen=++quizGeneration;
+ const nav=(num,name,cl='')=>check?go(name,'check/'+l.time+'/'+num,'btn '+cl):btn(name,'pos',num,cl);
+ const nextBad=check?[...l.ids.keys()].filter(v=>v!==i&&miss(l,l.ids[v])):[];
+ const imageNeed=/圖|[ћќѝў]|[\uE000-\uF8FF]|�/.test(q.text)||!/[DＤ][.．]/.test(q.text);
+ const titles=cards.filter(c=>c.sub===q.subject&&c.pattern.test(q.text.replace(/\s/g,''))).slice(0,3);
+ root.innerHTML='<div class="row"><span class="tag">'+l.name+'</span>'+(check?go('回成績','result/'+l.time):'<span id="clock" class="timer">'+(l.end?'計時中':'不限時 · 已自動記錄')+'</span>')+'</div><div class="row"><h2>'+(i+1)+' / '+n+'　'+names(q.subject)+'</h2><span class="muted">'+label(q)+'</span></div>'+progress(l.ids.filter(x=>l.ans[x]).length,n)+
+ '<article class="quiz-question"><div class="row source"><a href="'+esc(q.pdf)+'#page='+q.regions[0].page+'" target="_blank" rel="noopener">原卷 PDF ↗</a><small>轉錄可能缺字，圖表、符號以原卷為準</small></div><details id="pic" '+(imageNeed?'open':'')+'><summary>原題圖片與選項</summary><div class="quiz-image" id="img"></div>'+btn('切換放大','zoom','','compact')+'</details><div class="pre">'+esc(q.text.trim())+'</div>'+
+ (check?'<div class="bar"><strong class="'+(ok(l,id)?'good':'bad')+'">'+(ok(l,id)?'✓ 得分':'未得分')+'</strong>　作答 '+(a||'未答')+'　'+(q.answers.includes('*')?'一律給分':q.answers.includes('+')?'有作答即給分':'正解 '+q.answers.join(' 或 '))+(l.flag[id]?'　★ 不確定':'')+'<br><a href="'+esc(q.answerPdf)+'" target="_blank" rel="noopener">官方'+(q.answerVersion==='M'?'更正':'')+'答案 ↗</a></div><div id="explain"></div>':
+ '<div class="options">'+[...'ABCD'].map(v=>btn(v,'answer',v,a===v?'selected':'')).join('')+'</div>')+
+ '<div class="row">'+(i?nav(i-1,'上一題'):'<span></span>')+(check?(nextBad.length?nav(nextBad.find(v=>v>i)??nextBad[0],'下一題待補','soft'):''):btn(l.flag[id]?'★ 不確定':'☆ 不確定','flag','',l.flag[id]?'warm':''))+(i+1<n?nav(i+1,'下一題','primary'):check?go('看成績','result/'+l.time,'btn primary'):btn('交卷','finish','','primary'))+'</div></article>'+
+ (check?'<div class="actions">'+go('回 '+names(q.subject)+' 考點','learn/'+q.subject)+'</div>'+ (titles.length?section('相關卡片','<small>依關鍵字推薦</small>')+titles.map(c=>card(c)).join(''):''):'')+
+ '<details id="sheet"><summary>題號表　已答 '+l.ids.filter(k=>l.ans[k]).length+' / '+n+' · 黃線為不確定</summary>'+sheet(l,i,check)+'</details>'+
+ (check?'':'<div class="actions">'+btn('交卷看成績','finish')+go('暫離，保留作答',l.back)+'</div>');
+ if(check)YMExplanations.attach(q,$('explain'));
+ let rendered=false;
+ function pic(){if($('pic')?.open&&!rendered){rendered=true; $('img').innerHTML='<p class="quiz-loading">載入圖片中…</p>';quizImage(q,$('img'),gen)}}
+ $('pic').ontoggle=pic;pic();
+ if(!check&&l.end){
+ function tick(){const left=Math.ceil((l.end-Date.now())/1000);if(left<=0){clearInterval(timer);finish(true);return}
+ $('clock').textContent='剩 '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');$('clock').classList.toggle('warn',left<600)}
+ timer=setInterval(tick,1000);tick()
+ }
+}
+function refs(){return '<h1>資料來源與統計方法</h1><section class="panel"><h2>題目與答案</h2><p>依本站 111～115 年醫學一、二題庫，共 10 場、20 卷、2,000 題。分科沿用本站分類，跨科以原題區段為準。交卷採題庫的官方更正優先，一律給分亦計入。單選作答，更正後有多個可接受答案時選任一列出的單項即可。</p><p>考點卡的命中數由題幹及選項去空白後、不分英文大小寫比對卡片關鍵字，每張卡每題最多一次。各卡可重疊，可能誤收誘答或漏掉圖像、異體字，不代表命題比例或預測。115 年只納入總數，不進一般練習。錯題重做取自你已交的卷。</p><p>檢討沿用站內陽明詳解索引與本站撰寫的 115-2 解析。外部詳解可能受權限或原站狀態影響，整頁詳解可能含相鄰題。以原卷及官方勘誤為準。</p><a class="readlink" href="./#/archive">原卷、答案、更正及考選部連結</a></section><section class="panel"><h2>教材與延伸閱讀</h2><p>本區是重點選讀及自編練習。講義與課本列出回查位置，未上傳原書。先讀與接著讀是建議順序，依概念連結及有限時間取捨，並非出題預測。</p>'+list.map(s=>'<p>'+go(names(s),'learn/'+s)+'　'+courses[s].source+'</p>').join('')+'<hr>'+sources.map(([n,u])=>'<a class="readlink" href="'+u+'" target="_blank" rel="noopener">'+n+' ↗</a>').join('')+'</section>'}
+function route(){
+ clearInterval(timer);quizGeneration++;
+ const [tab,arg,no]=url().split('/'), nav=['day','plan'].includes(tab)?'plan':tab==='learn'?'learn':tab==='exam'?'exam':'review';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+nav));
+ if(ready&&state.run?.end&&state.run.end<=Date.now()){finish(true);return}
+ viewAt=state.logs.find(l=>String(l.time)===arg);
+ if(tab==='learn'){
+ root.innerHTML=learn(courses[arg]||arg==='pin'?arg:'');
+ $('search').oninput=()=>{let word=$('search').value.toLowerCase().trim(),matches=cards.filter(c=>[c.title,c.a,c.b,c.q,c.r,c.words,names(c.sub)].join(' ').toLowerCase().includes(word));$('results').innerHTML=word?section('全科找到 '+matches.length+' 張')+matches.map(c=>card(c)).join(''):'';let el=$('results');while(el=el.nextElementSibling)el.hidden=!!word};
+ }else if(tab==='exam')root.innerHTML=exams(arg);
+ else if(tab==='refs')root.innerHTML=refs();
+ else if(tab==='review')root.innerHTML=review();
+ else if(['check','result','run'].includes(tab)){
+ if(!ready)root.innerHTML='<p>'+available()+'</p>';
+ else if(tab==='run')state.run?showQ(state.run,state.run.pos):jump('plan');
+ else if(!viewAt)jump('review');
+ else if(tab==='result')root.innerHTML=result(viewAt);
+ else showQ(viewAt,Number(no),true)
+ }else root.innerHTML=home();
+ window.scrollTo(0,0);
+ if(tab==='day')$('d'+arg)?.scrollIntoView({block:'center'});
+}
+root.onclick=e=>{
+ let b=e.target.closest('[data-act]');if(!b)return;
+ let t=b.dataset.act,v=b.dataset.v,l=state.run;
+ if(t==='done'){state.days[v]=!state.days[v];save();b.closest('.day').classList.toggle('done',state.days[v]);let y=scrollY;root.innerHTML=home();scrollTo(0,y);return}
+ if(t==='read'||t==='pin'){let obj=t==='read'?state.read:state.pins;if(obj[v])delete obj[v];else obj[v]=true;save();b.textContent=t==='read'?(obj[v]?'✓ 已掌握':'標記掌握'):(obj[v]?'★ 已標記':'☆ 考前再看');if(t==='read'){b.closest('.card').querySelector('summary span').textContent=obj[v]?'✓ ':'';let s=cards[v].sub;let h=root.querySelector('#results + .head h2');if(h&&url()==='learn/'+s)h.textContent=names(s)+' · '+passed(s)+' / '+topics(s).length}return}
+ if(t==='expand'||t==='collapse'){root.querySelectorAll('.card').forEach(c=>c.open=t==='expand');return}
+ if(!ready){alert(available());return}
+ if(t==='zoom'){$('img').classList.toggle('zoom');return}
+ if(t==='check'){jump('check/'+viewAt.time+'/'+v);return}
+ if(['pos','answer','flag','finish'].includes(t)){
+ if(!l)return;
+ if(l.end&&l.end<=Date.now()){finish(true);return}
+ if(t==='finish'){finish();return}
+ const id=l.ids[l.pos];
+ if(t==='pos'){l.pos=+v;save();showQ(l,l.pos);window.scrollTo(0,0);return}
+ if(t==='flag'){l.flag[id]=!l.flag[id];b.textContent=l.flag[id]?'★ 不確定':'☆ 不確定';b.classList.toggle('warm',l.flag[id])}
+ else{l.ans[id]=l.ans[id]===v?'':v;root.querySelectorAll('.options button').forEach(k=>{let sel=k.dataset.v===l.ans[id];k.classList.toggle('selected',sel);k.setAttribute('aria-pressed',sel)})}
+ save();let num=l.ids.filter(k=>l.ans[k]).length;
+ $('sheet').querySelector('summary').textContent='題號表　已答 '+num+' / '+l.ids.length+' · 黃線為不確定';
+ $('sheet').querySelector('.sheet').outerHTML=sheet(l,l.pos,false);root.querySelector('.progress').innerHTML='<div style="width:'+100*num/l.ids.length+'%"></div>';return
+ }
+ if(t==='diag'){if(state.run?.name==='114-2 起點測驗'){jump('run');return}let weights={anatomy:8,embryology:2,histology:2,physiology:7,biochemistry:6,pharmacology:6,pathology:6,microbiology:4,immunology:3,parasitology:2,'public-health':4};
+ start('114-2 起點測驗',list.flatMap(s=>draw(pool(s).filter(q=>q.year===114&&q.session===2),weights[s])).sort((a,b)=>a.paper-b.paper||a.number-b.number))}
+ if(t==='mix')start('混合快寫',[1,2].flatMap(p=>draw(bank.filter(q=>q.year<115&&q.paper===p),5)));
+ if(t==='mock'){if(state.run?.mock===v){jump('run');return}let [s,p]=v.split('-');start('115-'+s+' 醫學'+(p==='1'?'一':'二'),bank.filter(q=>q.year===115&&q.session===+s&&q.paper===+p).sort((a,b)=>a.number-b.number),v)}
+ if(t==='subject'||t==='subject10')start(names(v)+' 快寫',draw(pool(v),t==='subject'?5:10));
+ if(t==='one')start('單題練習',[byId[v]]);
+ if(t==='topic')start(cards[v].title,draw(cards[v].pool,5));
+ if(t==='day')dayPractice(+v);
+ if(t==='retry')start('錯題重練',QuizCore.draw(Object.keys(state.miss).map(id=>byId[id]).filter(q=>!v||q.subject===v),20));
+}
+window.addEventListener('hashchange',route);
+async function init(){
+ route();
+ try{
+ const files=await Promise.all(list.map(quizLoadBank));bank=files.flat().filter(q=>q.year>=111&&q.year<=115);
+ byId=Object.fromEntries(bank.map(q=>[q.id,q]));
+ if(bank.length!==2000||Object.keys(byId).length!==2000)throw Error('題庫數量異常');
+ cards.forEach(c=>{let all=bank.filter(q=>q.subject===c.sub&&c.pattern.test(q.text.replace(/\s/g,'')));c.all=all.length;c.sessions=new Set(all.map(q=>q.year+'-'+q.session)).size;c.pool=all.filter(q=>q.year<115)});
+ ready=true;
+ }catch(e){failed=true;$('warning').textContent=available();console.error(e)}
+ if(ready&&state.run?.end&&state.run.end<=Date.now()){finish(true);return}
+ if(url().startsWith('learn')&&$('search')){
+ root.querySelectorAll('[data-count]').forEach(n=>n.textContent=counts(cards[n.dataset.count]));
+ root.querySelectorAll('[data-links]').forEach(n=>n.innerHTML=links(cards[n.dataset.links]));
+ if(url()==='learn'&&!$('search').value)route()
+ }else if(url().match(/^(check|review|run|result)/)||state.run?.end&&state.run.end<Date.now())route()
+}
+init();
+</script></body></html>
