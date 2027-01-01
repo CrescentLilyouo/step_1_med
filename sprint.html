@@ -161,6 +161,7 @@ const clusters=[['解剖・組織・胚胎',trio],['醫學一｜機轉與代謝'
 function menu(s){return '<div class="strip">'+[['','全科'],...clusters.flatMap(g=>g[1]).map(x=>[x,names(x)]),['pin','★ 標記']].map(([x,n])=>go(n,'learn'+(x?'/'+x:''),s===x?'active':'')).join('')+'</div>'}
 function learn(s=''){
  let header='<div class="tag">先閉書回答，再用原題檢查</div><h1>考點與自測</h1>'+menu(s)+'<input type="search" class="search" id="search" placeholder="搜尋全科，例如 交感、卵圓孔、RR、GFR" aria-label="搜尋全部考點"><div id="results"></div>';
+ if(!s||s==='public-health')header='<div class="bar">'+go('生物統計學｜六節詳讀與 17 題演練 →','bio')+'</div>'+header;
  if(!s)return header+clusters.map(([g,ids])=>section(g)+'<div class="grid">'+ids.map(z=>'<div class="panel"><div class="row"><h2>'+go(names(z)+' →','learn/'+z)+'</h2><small>'+(ready?bank.filter(q=>q.subject===z).length+' 題 · ':'')+passed(z)+'/'+topics(z).length+' 張</small></div>'+progress(passed(z),topics(z).length)+'<p class="muted">'+topics(z).map(c=>c.title).join('、')+'</p><div class="actions">'+btn('練 5 題','subject',z,'soft')+go('讀考點','learn/'+z)+'</div></div>').join('')+'</div>').join('');
  const isPin=s==='pin',items=isPin?cards.filter(c=>state.pins[c.id]):topics(s);
  return header+section(isPin?'留到最後再看的卡片':names(s)+' · '+passed(s)+' / '+items.length,isPin?'':btn('練 10 題','subject10',s,'soft'))+
@@ -264,13 +265,31 @@ function showQ(l,i,check=false){
  }
 }
 function refs(){return '<h1>資料來源與統計方法</h1><section class="panel"><h2>題目與答案</h2><p>依本站 111～115 年醫學一、二題庫，共 10 場、20 卷、2,000 題。分科沿用本站分類，跨科以原題區段為準。交卷採題庫的官方更正優先，一律給分亦計入。單選作答，更正後有多個可接受答案時選任一列出的單項即可。</p><p>考點卡的命中數由題幹及選項去空白後、不分英文大小寫比對卡片關鍵字，每張卡每題最多一次。各卡可重疊，可能誤收誘答或漏掉圖像、異體字，不代表命題比例或預測。115 年只納入總數，不進一般練習。錯題重做取自你已交的卷。</p><p>檢討沿用站內陽明詳解索引與本站撰寫的 115-2 解析。外部詳解可能受權限或原站狀態影響，整頁詳解可能含相鄰題。以原卷及官方勘誤為準。</p><a class="readlink" href="./#/archive">原卷、答案、更正及考選部連結</a></section><section class="panel"><h2>教材與延伸閱讀</h2><p>本區是重點選讀及自編練習。講義與課本列出回查位置，未上傳原書。先讀與接著讀是建議順序，依概念連結及有限時間取捨，並非出題預測。</p>'+list.map(s=>'<p>'+go(names(s),'learn/'+s)+'　'+courses[s].source+'</p>').join('')+'<hr>'+sources.map(([n,u])=>'<a class="readlink" href="'+u+'" target="_blank" rel="noopener">'+n+' ↗</a>').join('')+'</section>'}
+function biostat(){
+const sets=[
+['先判資料型態，再選摘要','112-1-39',`<p>病房同一份資料可以問三種問題。住院幾天是數值，嚴重度輕中重有順序但間距不確定，是否再住院只有兩類。先看研究拿哪一欄當結果 Y，再看要比較平均、比例或關聯。</p><p>住院天數 1、2、2、3、32，平均 8 天，中位數 2 天。少數長住院者拉高平均與全距，描述典型病人宜用中位數及四分位距 IQR＝Q3−Q1。若問每人平均成本，平均數仍有意義。近對稱且無嚴重離群值可用平均與標準差。</p><p>樣本變異數 s²＝Σ(x−平均)²/(n−1)。每人離平均多遠先平方再加總，避免正負抵消。開根號後的 SD 回到原單位。所有數值加 10，平均加 10、SD 不變；乘 2，SD 乘 2、變異數乘 4。</p>`, '想描述病人間差異，應報 SD 或 SE？','SD。SE 看估計值的抽樣波動，不能用來表示病人彼此有多不同。'],
+['標準誤與信賴區間','113-2-36 114-1-37',`<p>想像重抽很多組各 100 人。組內每人的 BMI 不同，用 SD 描述；每一組的平均 BMI 也會浮動，這些平均的標準差就是平均數的 SE。獨立同分布時平均的變異數等於 nσ²/n²，所以 SE＝σ/√n，未知 σ 時用 s 估。</p><p>平均數信賴區間＝平均 ± 臨界值 × SE。母體標準差已知且可用常態近似，雙側 90%、95%、99% 分別用 1.645、1.96、2.576。未知時，常態獨立樣本用 t，平均數的自由度 n−1。</p><p>平均 21.5、σ＝2、n＝100，95% CI＝21.5 ± 1.96×0.2＝21.108～21.892。全寬 0.784。信心水準提高會變寬，樣本增加會變窄。重複抽樣用同一程序造區間，長期約 95% 的區間涵蓋真平均；不能解讀成 95% 的個人落在區間內。</p><label>拖動樣本數，固定平均與 σ <input id="bn" type="range" min="25" max="400" value="100" step="25" style="width:100%"></label><div class="bar" id="bout" aria-live="polite"></div>`,'樣本 100 人和 225 人，前者區間多寬？','同 σ、同 z，寬度比＝√225/√100＝1.5。寬度減半要四倍樣本。'],
+['p 值、型一型二錯誤與檢定力','112-2-36 114-1-36 114-2-37',`<p>H₀ 假設兩組沒有差異。p 值問「若 H₀ 和模型假設成立，得到像目前這麼極端或更極端資料的機率有多少？」它沒有告訴你 H₀ 成立的機率。α 要事先決定，p 大只能說證據不足。</p>
+<table><tr><th>真實情形</th><th>拒絕 H₀</th><th>未拒絕 H₀</th></tr><tr><td>其實沒差</td><td>型一 α，誤報</td><td>1−α</td></tr><tr><td>確有指定差異</td><td>Power＝1−β</td><td>型二 β，漏掉</td></tr></table>
+<p>記法「一誤報、二漏掉」。Power＝0.27 表示在指定效果下，重做很多次，約 27% 能拒絕 H₀，β＝0.73。只有 p＞0.05 而不知真相，不能直接判定發生型二錯誤。</p><p>兩組等人數比較平均，其他條件固定，所需 n 約正比 σ²/Δ²。雜訊 SD 加倍或想偵測的差 Δ 減半，各會使所需人數約四倍。α 更嚴格、要求 power 更高，也都要更多人。單雙尾改變拒絕域與 p 值，不改資料算出的 t 值。</p>`,'平均差 −2，95% CI −5 到 1，能說兩組等效嗎？','同法雙側 α＝0.05 下區間含 0，未達顯著。等效要有事先設定的等效界值，並用相應檢定。'],
+['選檢定與自由度','111-1-36 111-2-36 113-1-36 113-2-37',`<p>先圈結果 Y，再畫線連起同一個人的前後兩筆資料。有連線就要保留配對關係。下表假設比較平均時符合相應模型條件。</p>
+<table><tr><th>設計</th><th>數值平均</th><th>二分類比例</th></tr><tr><td>兩組獨立</td><td>Welch t，等變異可用 pooled t</td><td>χ²，小期望格數可用 Fisher 精確檢定</td></tr><tr><td>同人前後</td><td>配對 t</td><td>McNemar</td></tr><tr><td>三組以上獨立</td><td>單因子 ANOVA</td><td>列聯表 χ²</td></tr><tr><td>同人三次以上</td><td>重複量數 ANOVA</td><td>Cochran Q</td></tr></table>
+<p>配對 t 是對「差值」做單樣本 t。25 人平均下降 6、差值 SD＝10，SE＝2，t＝3，df＝24。小樣本檢查差值是否近常態、不同人的差值是否獨立。把每人改記達標或未達標，改用 McNemar，只比較轉好和轉差的人數。</p>
+<p>獨立且等變異時，合併變異數＝[(n₁−1)s₁²＋(n₂−1)s₂²]/(n₁＋n₂−2)，兩平均差的 SE＝sₚ√(1/n₁＋1/n₂)。兩組 12、18 人，df＝28。Welch 用 √(s₁²/n₁＋s₂²/n₂)，自由度另外估。</p>
+<p>傳統 ANOVA 比組間與組內均方，F 的自由度是 k−1 與 N−k，假設獨立、組內誤差近常態且等變異。顯著只代表至少一組平均不同。三組兩兩比較有三對，Bonferroni 用 α/3。等變異不合理可考慮 Welch ANOVA。</p>
+<p>秩次題先分組。兩獨立組 Mann–Whitney U，配對且差值分布對稱用 Wilcoxon signed-rank，多獨立組 Kruskal–Wallis，多次配對 Friedman。秩檢定不能無條件解讀為只比中位數。</p>`,'兩組人各自做前後測，如何直接檢驗兩組改善是否不同？','可比較兩組個人變化量，用獨立樣本方法。也可在適合的模型檢驗組別與時間交互作用。不能以一組顯著、另一組不顯著就斷定兩組有差。'],
+['相關與迴歸','111-1-37 111-2-37 112-2-38 113-1-37',`<p>Pearson r 看線性關聯，介於 −1 與 1，交換 X、Y 不改變 r。U 形可能 r 接近 0。Spearman 先轉成排名，看單調趨勢，可用在有序資料。單看 r＝0.6 不知道是否顯著，還缺樣本數等資訊。</p><p>簡單線性迴歸 Ŷ＝a＋bX。握力＝26.8−0.25×年齡，X 多 10 歲，預測平均握力少 2.5 kg。不能推成同一人十年內一定減少這麼多。截距是 X＝0 的預測，若超出觀測範圍，解讀要小心。</p><p>含截距、單一自變項的普通最小平方法下，b＝r×SDᵧ/SDₓ，R²＝r²。若 R²＝0.36 且斜率負，r＝−0.6。迴歸推論檢查線性、誤差獨立與等變異，小樣本常態假設針對誤差。</p><p>看結果選模型。連續結果常用線性；有病或無病用 logistic，eᵇ 是其他共變項固定、X 每增一單位的 OR。含設限的事件時間常用 Kaplan–Meier 估存活、log-rank 比曲線，Cox 在比例風險假設下以 eᵇ 表示 HR。</p>`,'r＝0.8 可以推論 X 導致 Y 嗎？','不能。單純相關沒有排除混雜或反向因果。上述簡單線性模型能解釋約 64% 的 Y 樣本變異。'],
+['列聯表、效果量與篩檢','113-1-38 113-2-38 114-1-38',`<p>先寫表頭，再選分母。同樣四格，用「暴露」分組可算風險，用「檢驗結果」分組則在問預測值。</p><table><tr><th>追蹤一年</th><th>發病</th><th>未發病</th></tr><tr><td>暴露</td><td>20</td><td>80</td></tr><tr><td>未暴露</td><td>10</td><td>90</td></tr></table><p>RR＝(20/100)/(10/100)＝2；OR＝20×90/(80×10)＝2.25。病例對照從有無疾病抽樣，一般用 OR。卡方的期望格數＝列合計×欄合計/總人數，左上格為 15。χ²＝Σ(觀察−期望)²/期望，df＝(列數−1)(欄數−1)。交換兩列會讓 OR 取倒數，χ² 不變。</p><p>若對照風險 20%、治療風險 10%，相對降低 50%，絕對降低 10 個百分點，一年 NNT＝1/0.10＝10，非整數向上取整。比值型 RR、OR、HR 信賴區間看 1，差值型看 0。</p><p>把列改成檢驗陽性、陰性，欄改成有病、無病。敏感度＝20/30，特異度＝90/170，PPV＝20/100，NPV＝90/100。陽性中沒病占 80%，無病者中偽陽性占 80/170，分母不同。任一陽性就判陽可提高敏感度；兩者皆陽才算陽可提高特異度。</p>`,'陰性預測值 80%，已知檢驗陰性，仍有病的比例？','1−NPV＝20%。如果題目先說確定有病，再求陰性才是 1−敏感度。']
+];
+return `<style>.bs table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.bs td,.bs th{border:1px solid #cbdedb;text-align:left;padding:7px}.bs th{background:#e5f4ed}.bs .card{margin-top:14px}</style><div class="bs"><div class="tag">醫學二　／　公共衛生學</div><h1>生物統計學</h1><p>先用 35 分鐘看六節與算例，再用 25 分鐘做題。趕時間先看 02～04。各節題號均為醫學二，115 年保留模考。</p>${runBtn()}<div class="actions">${btn('精選 17 題','bset','all','primary')}${btn('全部展開','expand')}${btn('收合','collapse')}${go('回公衛卡片','learn/public-health')}</div><p id="bst" class="muted">${available()}</p>`+sets.map(([t,ids,body,q,r],i)=>`<details class="card" ${i===0?'open':''}><summary>0${i+1}　${t}<small>${ids.split(' ').map(v=>v.replace(/-(\d+)$/,' 第 $1 題')).join('、')}</small></summary>${body}<details class="recall"><summary>${q}</summary><p>${r}</p></details><div class="actions">${btn('練本節 '+ids.split(' ').length+' 題','bset',ids,'primary')}</div></details>`).join('')+`<p class="source">延伸閱讀　<a href="https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/" target="_blank" rel="noopener">UCLA 統計檢定選擇</a>　${go('題庫與資料來源','refs')}</p></div>`
+}
 function route(){
  clearInterval(timer);quizGeneration++;
- const [tab,arg,no]=url().split('/'), nav=['day','plan'].includes(tab)?'plan':tab==='learn'?'learn':tab==='exam'?'exam':'review';
+ const [tab,arg,no]=url().split('/'), nav=['day','plan'].includes(tab)?'plan':['learn','bio'].includes(tab)?'learn':tab==='exam'?'exam':'review';
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+nav));
  if(ready&&state.run?.end&&state.run.end<=Date.now()){finish(true);return}
  viewAt=state.logs.find(l=>String(l.time)===arg);
- if(tab==='learn'){
+ if(tab==='bio'){root.innerHTML=biostat();let calc=()=>{let n=+$('bn').value,se=2/Math.sqrt(n);$('bout').textContent='n＝'+n+'　SE＝'+se.toFixed(3)+'　95% CI '+(21.5-1.96*se).toFixed(3)+'～'+(21.5+1.96*se).toFixed(3)+'　全寬 '+(3.92*se).toFixed(3)};$('bn').oninput=calc;calc()}else if(tab==='learn'){
  root.innerHTML=learn(courses[arg]||arg==='pin'?arg:'');
  $('search').oninput=()=>{let word=$('search').value.toLowerCase().trim(),matches=cards.filter(c=>[c.title,c.a,c.b,c.q,c.r,c.words,names(c.sub)].join(' ').toLowerCase().includes(word));$('results').innerHTML=word?section('全科找到 '+matches.length+' 張')+matches.map(c=>card(c)).join(''):'';let el=$('results');while(el=el.nextElementSibling)el.hidden=!!word};
  }else if(tab==='exam')root.innerHTML=exams(arg);
@@ -293,6 +312,7 @@ root.onclick=e=>{
  if(t==='read'||t==='pin'){let obj=t==='read'?state.read:state.pins;if(obj[v])delete obj[v];else obj[v]=true;save();b.textContent=t==='read'?(obj[v]?'✓ 已掌握':'標記掌握'):(obj[v]?'★ 已標記':'☆ 考前再看');if(t==='read'){b.closest('.card').querySelector('summary span').textContent=obj[v]?'✓ ':'';let s=cards[v].sub;let h=root.querySelector('#results + .head h2');if(h&&url()==='learn/'+s)h.textContent=names(s)+' · '+passed(s)+' / '+topics(s).length}return}
  if(t==='expand'||t==='collapse'){root.querySelectorAll('.card').forEach(c=>c.open=t==='expand');return}
  if(!ready){alert(available());return}
+ if(t==='bset'){const ids=(v==='all'?'112-1-39 113-2-36 114-1-37 112-2-36 114-1-36 114-2-37 111-1-36 111-2-36 113-1-36 113-2-37 111-1-37 111-2-37 112-2-38 113-1-37 113-1-38 113-2-38 114-1-38':v).split(' ').map(x=>x.slice(0,6)+'2-'+x.slice(6));start('生物統計學',ids.map(id=>byId[id]));return}
  if(t==='zoom'){$('img').classList.toggle('zoom');return}
  if(t==='check'){jump('check/'+viewAt.time+'/'+v);return}
  if(['pos','answer','flag','finish'].includes(t)){
@@ -328,7 +348,7 @@ async function init(){
  ready=true;
  }catch(e){failed=true;$('warning').textContent=available();console.error(e)}
  if(ready&&state.run?.end&&state.run.end<=Date.now()){finish(true);return}
- if(url().startsWith('learn')&&$('search')){
+ if($('bst'))$('bst').textContent=available();if(url().startsWith('learn')&&$('search')){
  root.querySelectorAll('[data-count]').forEach(n=>n.textContent=counts(cards[n.dataset.count]));
  root.querySelectorAll('[data-links]').forEach(n=>n.innerHTML=links(cards[n.dataset.links]));
  if(url()==='learn'&&!$('search').value)route()
