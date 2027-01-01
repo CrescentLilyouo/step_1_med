@@ -345,6 +345,38 @@ with sync_playwright() as tool:
  p.wait_for_selector('#ar-check')
  print('hist4 retry',p.locator('#quiz-score').inner_text())
  assert not p.locator('#ar-retry').count()
+ p.goto(f'http://127.0.0.1:{httpd.server_port}/index.html#/subject/embryology')
+ p.wait_for_selector('.ar-filters')
+ assert p.locator('.ar-item:visible').count()==1
+ p.fill('#ar-find','絨毛')
+ assert p.locator('#ar-results a').count()>0
+ p.locator('[data-filter="histology"]').click()
+ assert p.locator('.ar-item:visible').count()==4
+ assert not p.locator('#ar-results a:not([href*="/hist"])').count()
+ p.locator('[data-filter="embryology"]').click()
+ p.fill('#ar-find','')
+ p.locator('a[href="#/subject/anatomy/chapter/embryo1"]').first.click()
+ p.wait_for_selector('.ar-route')
+ p.goto(f'http://127.0.0.1:{httpd.server_port}/index.html#/subject/anatomy/chapter/embryo1/topic/atlas')
+ p.wait_for_selector('.study-figure img')
+ widths=p.locator('.study-figure img').evaluate_all("""async imgs=>Promise.all(imgs.map(async i=>{i.loading='eager';await i.decode();return i.naturalWidth}))""")
+ print('embryo1 atlas',widths)
+ assert len(widths)==7 and min(widths)>600
+ p.evaluate("location.hash='#/subject/anatomy/quiz/embryo1'")
+ p.wait_for_selector('#quiz-submit')
+ assert p.locator('.quiz-question').count()==5
+ for i,k in enumerate('ADCCA'):p.locator(f'input[name=q{i}][value={k}]').check()
+ p.locator('#quiz-submit').click()
+ p.wait_for_selector('#ar-retry')
+ print('embryo1',p.locator('#quiz-score').inner_text())
+ assert p.locator('.quiz-result a[href*="/embryo1/topic/"]').count()>=5
+ p.locator('#ar-retry').click()
+ p.wait_for_function('document.querySelectorAll(".quiz-question").length===1')
+ p.locator('input[name=q0][value=D]').check()
+ p.locator('#quiz-submit').click()
+ p.wait_for_selector('#ar-check')
+ print('embryo1 retry',p.locator('#quiz-score').inner_text())
+ assert not p.locator('#ar-retry').count()
  print('errors',errors[:6]);assert not errors
  b.close()
 httpd.shutdown()

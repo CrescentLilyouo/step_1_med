@@ -89,6 +89,11 @@ const anatomyStudy = (() => {
   return {title:lookup(name).title+'｜章末考古',ids:chapters[name].exam.map(x=>x[0]),url:chapterURL(name)};
  }
  function renderHome(){
+  const category=c=>c.id.startsWith('hist')?'histology':c.id.startsWith('embryo')?'embryology':'gross';
+  const initial=location.hash.split('/')[2];
+  const tabs=[['all','全部'],['gross','解剖'],['histology','組織'],['embryology','胚胎']];
+  const match=(c,key)=>key==='all'||category(c)===key;
+  const filters='<div role="group" aria-label="教材分類" class="ar-filters">'+tabs.map(([key,label])=>'<button type="button" data-filter="'+key+'">'+label+' '+studyChapters.filter(c=>match(c,key)).length+'</button>').join('')+'</div>';
   const root=document.getElementById('content'),mistakes=failed(),done=studyReadProgress(),results=read();
   root.querySelector('.memory-coach')?.remove();
   root.querySelectorAll('.study-banner').forEach(el=>el.remove());
@@ -97,16 +102,25 @@ const anatomyStudy = (() => {
   root.querySelector('.detail-heading .intro').textContent=studyChapters.length+' 章 · '+total+' 個教學主題 · 每個主題有原圖對照、回想卡與情境練習。';
   root.insertAdjacentHTML('beforeend','<section class="ar-panel"><h2>今天要複習什麼？</h2><div class="ar-actions">'+
     (due.length?btn(topicURL(...due[0].split('/')),'到期 '+due.length+' 張，從第一頁開始'):'<span>目前沒有到期卡片</span>')+
-    (mistakes.length?btn(examURL('retry'),'重練 '+mistakes.length+' 題錯題'):'<span>章末錯題 0 題</span>')+'</div><label for="ar-find">搜尋全部章節</label><input class="study-search" id="ar-find" placeholder="試試：翼點、腹股溝、ACL、Monro"><div id="ar-results" aria-live="polite"></div></section><div class="ar-list">'+
+    (mistakes.length?btn(examURL('retry'),'重練 '+mistakes.length+' 題錯題'):'<span>章末錯題 0 題</span>')+'</div>'+filters+'<label for="ar-find">搜尋此分類的主題</label><input class="study-search" id="ar-find" placeholder="試試：翼點、腹股溝、ACL、Monro"><div id="ar-results" aria-live="polite"></div></section><div class="ar-list">'+
    studyChapters.map(c=>{
     const id=c.id,g=chapters[id],tids=Object.keys(memoryLessonChapters[id]);
     const n=tids.filter(t=>done[id==='bones'?t:id+':'+t]).length, graded=g.exam.filter(([q])=>q in results),correct=graded.filter(([q])=>results[q]).length;
-    return '<section class="ar-item"><p class="eyebrow">第 '+c.n+' 章 ・ '+c.length+'</p><h2><a href="'+chapterURL(id)+'">'+esc(c.title)+'</a></h2><p>'+g.title+'</p><div class="ar-progress"><progress aria-label="主題已讀" value="'+n+'" max="'+tids.length+'"></progress> 主題已讀 '+n+' / '+tids.length+'</div><p>回想卡到期 '+memoryDue(id).length+' 張　·　'+(graded.length?'最近答對 '+correct+' / 5 題':'章末 5 題未作答')+'</p><div class="ar-actions">'+btn(chapterURL(id),'進入章節')+btn(examURL(id),'章末考古')+'</div></section>';
+    return '<section class="ar-item" data-group="'+category(c)+'"><p class="eyebrow">第 '+c.n+' 章 ・ '+c.length+'</p><h2><a href="'+chapterURL(id)+'">'+esc(c.title)+'</a></h2><p>'+g.title+'</p><div class="ar-progress"><progress aria-label="主題已讀" value="'+n+'" max="'+tids.length+'"></progress> 主題已讀 '+n+' / '+tids.length+'</div><p>回想卡到期 '+memoryDue(id).length+' 張　·　'+(graded.length?'最近答對 '+correct+' / 5 題':'章末 5 題未作答')+'</p><div class="ar-actions">'+btn(chapterURL(id),'進入章節')+btn(examURL(id),'章末考古')+'</div></section>';
    }).join('')+'</div>');
   const input=root.querySelector('#ar-find'),box=root.querySelector('#ar-results');
   const list=studyChapters.flatMap(c=>c.topics.filter(t=>memoryLessonChapters[c.id][t.id]).map(t=>[c,t,[t.title,t.english,t.summary,...t.sections.map(s=>s.html.replace(/<[^>]*>/g,' '))].join(' ').toLowerCase()]));
-  input.oninput=()=>{const q=input.value.trim().toLowerCase(),rows=q?list.filter(x=>x[2].includes(q)):[];
+  let group;
+  const choose=key=>{
+   group=key;
+   root.querySelectorAll('.ar-filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===key)));
+   root.querySelectorAll('.ar-item').forEach(el=>el.hidden=key!=='all'&&key!==el.dataset.group);
+   input.oninput();
+  };
+  input.oninput=()=>{const q=input.value.trim().toLowerCase(),rows=q?list.filter(x=>match(x[0],group)&&x[2].includes(q)):[];
    box.innerHTML=q?'<p>符合 '+rows.length+' 個教學主題</p>'+rows.map(([c,t])=>'<p>'+c.n+'　'+topicLink(c.id,t.id)+'</p>').join(''):'';};
+  root.querySelectorAll('.ar-filters button').forEach(b=>b.onclick=()=>choose(b.dataset.filter));
+  choose(['histology','embryology'].includes(initial)?initial:'all');
  }
  function renderChapter(c,g){
   const root=document.getElementById('content'),id=c.id,done=studyReadProgress(), due=memoryDue(id),results=read();
@@ -124,7 +138,7 @@ const anatomyStudy = (() => {
   const acts=btn(topicURL(id,next||g.path[0][1][0]),next?'接著讀未讀主題':'從頭複習')+btn(examURL(id),'章末考古 5 題')+
      (due.length?btn(topicURL(id,due[0][0].split(':')[1]),'到期 '+due.length+' 張'):'');
   const index=g.exam.map(([qid,t,label])=>{const [yr,s,,no]=qid.split('-');return '<li>'+yr+' 年第 '+s+' 次 · 第 '+no+' 題　'+label+'　'+(results[qid]===false?'待重練':results[qid]?'已答對':'')+'<br>'+topicLink(id,t)+'</li>'}).join('');
-  head.insertAdjacentHTML('afterend','<section class="ar-panel"><div class="ar-actions">'+acts+'</div><p>'+g.lead+'</p><details><summary>換個條件，還能推回去嗎？</summary><p>'+g.flip+'</p></details></section><section class="ar-route"><h2>分三段讀完這章</h2>'+g.path.map(([name,ts],i)=>'<details><summary>0'+(i+1)+'　'+name+' · '+ts.length+' 頁</summary><ol>'+ts.map(t=>'<li>'+topicLink(id,t)+'</li>').join('')+'</ol></details>').join('')+'<details><summary>章末考點與回讀索引 · 5 題</summary><p>選自站內醫學（一）歷屆試題，依考點選題，不代表出題頻率。</p><ol>'+index+'</ol></details></section>');
+  head.insertAdjacentHTML('afterend','<section class="ar-panel"><div class="ar-actions">'+acts+'</div><p>'+g.lead+'</p><details><summary>換個條件，還能推回去嗎？</summary><p>'+g.flip+'</p></details></section><section class="ar-route"><h2>分 '+g.path.length+' 段讀完這章</h2>'+g.path.map(([name,ts],i)=>'<details><summary>0'+(i+1)+'　'+name+' · '+ts.length+' 頁</summary><ol>'+ts.map(t=>'<li>'+topicLink(id,t)+'</li>').join('')+'</ol></details>').join('')+'<details><summary>章末考點與回讀索引 · 5 題</summary><p>選自站內醫學（一）歷屆試題，依考點選題，不代表出題頻率。</p><ol>'+index+'</ol></details></section>');
  }
 
  function renderTopic(c,t){

@@ -11,3 +11,7 @@
 .ar-jump{padding-bottom:12px}.ar-jump+.reading-layout figure img{height:auto;max-width:100%;max-height:none}.ar-jump+.reading-layout figure{margin-inline:0}.ar-jump+.reading-layout aside.muscle-image-task{margin:0 0 18px}.ar-jump+.reading-layout+.memory-coach,.muscle-practice,.lesson img{scroll-margin-top:20px}
 @media(max-width:680px){.ar-panel,.ar-item,.ar-route{padding:15px}.ar-actions .study-button{font-size:.88rem;padding:9px 11px}.ar-jump+.reading-layout .lesson section{padding:16px;overflow-wrap:anywhere}.ar-jump+.reading-layout .lesson figure{margin-inline:0}.ar-jump+.reading-layout .lesson,.ar-jump+.reading-layout{min-width:0}.ar-route ol{padding-left:22px}}
 @media print{.ar-actions,#ar-find,#ar-results{display:none}.ar-item,.ar-panel{break-inside:avoid}.ar-jump+.reading-layout .lesson figure img{max-height:70vh;object-fit:contain}}
+.ar-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.ar-filters button{font:inherit;cursor:pointer;padding:.4rem .85rem;border-radius:2rem;background:white;border:1px solid #87aba6;color:#195550}
+.ar-filters button[aria-pressed=true]{background:#155851;color:white}
+.ar-item[hidden]{display:none!important}

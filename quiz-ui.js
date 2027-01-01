@@ -12,20 +12,24 @@ async function quizImage(q,holder,generation){
 async function renderQuiz(id,setName){
  const fixed=id==='anatomy'&&setName&&typeof anatomyStudy!=='undefined'?anatomyStudy.round(setName):null;
  const generation=++quizGeneration,subject=subjects.find(s=>s[0]===id);if(!subject){renderBase();return;}
- document.getElementById('top-title').textContent=subject[1]+' / 考古快寫';document.title=subject[1]+'考古快寫｜一階國考';document.querySelectorAll('.nav-subject').forEach(a=>{const active=a.dataset.id===id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});document.getElementById('home-link').classList.remove('active');document.getElementById('home-link').removeAttribute('aria-current');
+ document.getElementById('top-title').textContent=subject[1]+' / 考古快寫';document.title=subject[1]+'考古快寫｜一階國考';document.querySelectorAll('.nav-subject').forEach(a=>{const active=a.dataset.id===(['histology','embryology'].includes(id)?'anatomy':id);a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});document.getElementById('home-link').classList.remove('active');document.getElementById('home-link').removeAttribute('aria-current');
  content.innerHTML=`<nav class="breadcrumb"><a href="#/">科目總覽</a><span>/</span><a href="#/subject/${id}">${subject[1]}</a><span>/</span><span>考古快寫</span></nav><h1 tabindex="-1">${subject[1]} · 考古快寫</h1><div id="quiz-app"><p role="status">載入題庫…</p></div>`;
  const app=document.getElementById('quiz-app');
  try{
  const [primary,manifest]=await Promise.all([quizLoadBank(id),quizManifestPromise]);
- // Chapter reviews can include histology. Keep random draws and cached banks separate.
- const needsHistology=fixed && fixed.ids.some(qid=>!primary.some(q=>q.id===qid));
- const bank=needsHistology?primary.concat(await quizLoadBank('histology')):primary;if(generation!==quizGeneration)return;
+ // Only chapter reviews and retries may need questions from more than one bank.
+ let bank=primary;
+ for(const extra of ['histology','embryology']){
+  if(!fixed||fixed.ids.every(qid=>bank.some(q=>q.id===qid)))break;
+  bank=bank.concat(await quizLoadBank(extra));
+ }
+ if(generation!==quizGeneration)return;
  app.innerHTML=`<section class="quiz-panel"><p>每回隨機五題，不重複抽題。更正答案優先計分；一律給分題依官方規則計入。</p><p class="quiz-note">本科 ${bank.length} 題。科目分類為學習整理，考選部原卷仍維持當年醫學（一）／（二）。跨科題依原卷出題區段歸類。圖像直接呈現原題 PDF。歷年題目依當年官方答案計分。</p><div class="quiz-actions"><label>年度<select id="quiz-year"><option value="">全部年度</option>${[...new Set(bank.map(q=>q.year))].sort((a,b)=>b-a).map(y=>`<option value="${y}">${y} 年</option>`).join('')}</select></label><label>場次<select id="quiz-session"><option value="">全部場次</option><option value="1">第一次</option><option value="2">第二次</option></select></label><button id="quiz-start" class="quiz-button">隨機抽五題</button><a href="#/archive" class="quiz-button secondary">年度原卷與答案</a></div><p id="quiz-pool" role="status"></p></section>${YMExplanations.panel()}<div id="quiz-round"></div>`;YMExplanations.bind(app);
  if(fixed){
   app.querySelector('.quiz-panel').hidden=true;
   document.querySelector('#content h1').textContent=fixed.title;
   document.title=fixed.title+'｜一階國考';
-  app.insertAdjacentHTML('afterbegin','<div class="ar-panel"><p>'+fixed.ids.length+' 題 · 交卷後顯示官方答案、解題思路與回讀入口。答錯或未答的題目會進入本機錯題清單。</p><div class="ar-actions"><a class="study-button" href="'+fixed.url+'">← 返回複習</a><a class="study-button" href="#/subject/anatomy/quiz">全科隨機五題</a></div></div>');
+  app.insertAdjacentHTML('afterbegin','<div class="ar-panel"><p>'+fixed.ids.length+' 題 · 交卷後顯示官方答案、解題思路與回讀入口。答錯或未答的題目會進入本機錯題清單。</p><div class="ar-actions"><a class="study-button" href="'+fixed.url+'">← 返回複習</a><a class="study-button" href="#/subject/anatomy">分科考古快寫</a></div></div>');
   if(!fixed.ids.length){app.querySelector('#quiz-round').textContent='錯題已清空，回章節再練一組吧。';return}
  }
  const year=app.querySelector('#quiz-year'),session=app.querySelector('#quiz-session'),start=app.querySelector('#quiz-start'),round=app.querySelector('#quiz-round');let selected=[],submitted=false,roundGeneration=generation;
